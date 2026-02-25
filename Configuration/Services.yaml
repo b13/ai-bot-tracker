@@ -1,0 +1,20 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  B13\AiBotTracker\EventListener\:
+    resource: ../Classes/EventListener/*
+
+  B13\AiBotTracker\Service\:
+    resource: ../Classes/Service/*
+
+  B13\AiBotTracker\Storage\:
+    resource: ../Classes/Storage/*
+
+  B13\AiBotTracker\Command\:
+    resource: ../Classes/Command/*
+
+  B13\AiBotTracker\Widgets\:
+    resource: ../Classes/Widgets/*

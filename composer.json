@@ -1,0 +1,28 @@
+{
+	"name": "b13/ai-bot-tracker",
+	"type": "typo3-cms-extension",
+	"description": "Track AI bot consumption of Markdown pages — timelines, bot identification, countries",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": "^8.2",
+		"typo3/cms-core": "^14",
+		"typo3/cms-dashboard": "^14",
+		"b13/ai-bots-love-markdown": "^1.0",
+		"b13/view-tracker": "^1.0",
+		"matomo/device-detector": "^6.0 || ^7.0"
+	},
+	"suggest": {
+		"b13/view-tracker-cdn-country": "Adds country detection via CDN headers (Cloudflare, Fastly, CloudFront)",
+		"b13/view-tracker-geoip": "Adds country detection via GeoIP database"
+	},
+	"extra": {
+		"typo3/cms": {
+			"extension-key": "ai_bot_tracker"
+		}
+	},
+	"autoload": {
+		"psr-4": {
+			"B13\\AiBotTracker\\": "Classes/"
+		}
+	}
+}

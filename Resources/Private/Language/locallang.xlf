@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext">
+        <header/>
+        <body>
+            <trans-unit id="widget.topBotsLast7Days.title">
+                <source>Top AI Bots (Last 7 Days)</source>
+            </trans-unit>
+            <trans-unit id="widget.topBotsLast7Days.description">
+                <source>Shows the most active AI bots consuming Markdown pages in the last 7 days.</source>
+            </trans-unit>
+            <trans-unit id="widget.topBotsLast30Days.title">
+                <source>Top AI Bots (Last 30 Days)</source>
+            </trans-unit>
+            <trans-unit id="widget.topBotsLast30Days.description">
+                <source>Shows the most active AI bots consuming Markdown pages in the last 30 days.</source>
+            </trans-unit>
+            <trans-unit id="widget.topPagesLast7Days.title">
+                <source>Top Pages for AI (Last 7 Days)</source>
+            </trans-unit>
+            <trans-unit id="widget.topPagesLast7Days.description">
+                <source>Shows the most consumed pages as Markdown in the last 7 days.</source>
+            </trans-unit>
+            <trans-unit id="widget.topPagesLast30Days.title">
+                <source>Top Pages for AI (Last 30 Days)</source>
+            </trans-unit>
+            <trans-unit id="widget.topPagesLast30Days.description">
+                <source>Shows the most consumed pages as Markdown in the last 30 days.</source>
+            </trans-unit>
+            <trans-unit id="widget.timelineLast7Days.title">
+                <source>AI Hits Timeline (Last 7 Days)</source>
+            </trans-unit>
+            <trans-unit id="widget.timelineLast7Days.description">
+                <source>Shows Markdown page deliveries over the last 7 days.</source>
+            </trans-unit>
+            <trans-unit id="widget.timelineLast30Days.title">
+                <source>AI Hits Timeline (Last 30 Days)</source>
+            </trans-unit>
+            <trans-unit id="widget.timelineLast30Days.description">
+                <source>Shows Markdown page deliveries over the last 30 days.</source>
+            </trans-unit>
+            <trans-unit id="widget.botTypeLast7Days.title">
+                <source>Bot Type Distribution (Last 7 Days)</source>
+            </trans-unit>
+            <trans-unit id="widget.botTypeLast7Days.description">
+                <source>Shows the distribution of AI crawler vs search engine vs human vs other for the last 7 days.</source>
+            </trans-unit>
+            <trans-unit id="widget.botTypeLast30Days.title">
+                <source>Bot Type Distribution (Last 30 Days)</source>
+            </trans-unit>
+            <trans-unit id="widget.botTypeLast30Days.description">
+                <source>Shows the distribution of AI crawler vs search engine vs human vs other for the last 30 days.</source>
+            </trans-unit>
+            <trans-unit id="widget.countryLast7Days.title">
+                <source>AI Request Countries (Last 7 Days)</source>
+            </trans-unit>
+            <trans-unit id="widget.countryLast7Days.description">
+                <source>Shows where AI bot requests originate for the last 7 days. Requires view-tracker-cdn-country or view-tracker-geoip.</source>
+            </trans-unit>
+            <trans-unit id="widget.countryLast30Days.title">
+                <source>AI Request Countries (Last 30 Days)</source>
+            </trans-unit>
+            <trans-unit id="widget.countryLast30Days.description">
+                <source>Shows where AI bot requests originate for the last 30 days. Requires view-tracker-cdn-country or view-tracker-geoip.</source>
+            </trans-unit>
+            <trans-unit id="widget.singlePage.title">
+                <source>Single Page AI Tracker</source>
+            </trans-unit>
+            <trans-unit id="widget.singlePage.description">
+                <source>Track AI bot hits for specific pages with daily breakdown.</source>
+            </trans-unit>
+            <trans-unit id="widget.topBots.column.bot">
+                <source>Bot</source>
+            </trans-unit>
+            <trans-unit id="widget.topBots.column.type">
+                <source>Type</source>
+            </trans-unit>
+            <trans-unit id="widget.topBots.column.hits">
+                <source>Hits</source>
+            </trans-unit>
+            <trans-unit id="widget.topBots.column.trend">
+                <source>Trend</source>
+            </trans-unit>
+            <trans-unit id="widget.topPages.column.page">
+                <source>Page</source>
+            </trans-unit>
+            <trans-unit id="widget.topPages.column.hits">
+                <source>Hits</source>
+            </trans-unit>
+            <trans-unit id="widget.trend.new">
+                <source>New</source>
+            </trans-unit>
+            <trans-unit id="widget.noData">
+                <source>No AI bot activity recorded for this period.</source>
+            </trans-unit>
+            <trans-unit id="widget.footer.site">
+                <source>Site</source>
+            </trans-unit>
+            <trans-unit id="widget.footer.allSites">
+                <source>All Sites</source>
+            </trans-unit>
+            <trans-unit id="widget.setting.siteRoot.label">
+                <source>Site</source>
+            </trans-unit>
+            <trans-unit id="widget.setting.siteRoot.description">
+                <source>Select a site to filter the data, or show data from all sites.</source>
+            </trans-unit>
+            <trans-unit id="widget.setting.siteRoot.allSites">
+                <source>All sites</source>
+            </trans-unit>
+            <trans-unit id="widget.singlePage.setting.pageIds.label">
+                <source>Page IDs</source>
+            </trans-unit>
+            <trans-unit id="widget.singlePage.setting.pageIds.description">
+                <source>Enter page IDs to track, separated by comma (max. 3 pages for comparison).</source>
+            </trans-unit>
+            <trans-unit id="widget.singlePage.noPage">
+                <source>No page configured</source>
+            </trans-unit>
+            <trans-unit id="widget.singlePage.noPageDescription">
+                <source>Please configure a page ID in the widget settings.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

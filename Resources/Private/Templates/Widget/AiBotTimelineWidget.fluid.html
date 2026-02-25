@@ -1,0 +1,18 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Widget/Widget" />
+<f:section name="main">
+    <div class="widget-chart">
+        <canvas></canvas>
+    </div>
+</f:section>
+<f:section name="footer">
+    <f:if condition="{siteInfo}">
+        <f:then>
+            <span style="display: inline-block; margin-top: 0.5rem;"><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.site" />: {siteInfo.name} ({siteInfo.uid})</span>
+        </f:then>
+        <f:else if="{hasMultipleSites}">
+            <span style="display: inline-block; margin-top: 0.5rem;"><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.site" />: <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.allSites" /></span>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

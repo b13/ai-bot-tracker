@@ -1,0 +1,31 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="Widget/Widget" />
+<f:section name="main">
+    <f:if condition="{pagesInfo}">
+        <f:then>
+            <div class="widget-chart">
+                <canvas></canvas>
+            </div>
+        </f:then>
+        <f:else>
+            <div class="callout callout-info">
+                <div class="callout-icon">
+                    <span class="icon-emphasized">
+                        <core:icon identifier="actions-info-circle" />
+                    </span>
+                </div>
+                <div class="callout-content">
+                    <div class="callout-title">
+                        <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.singlePage.noPage" />
+                    </div>
+                    <div class="callout-body">
+                        <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.singlePage.noPageDescription" />
+                    </div>
+                </div>
+            </div>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

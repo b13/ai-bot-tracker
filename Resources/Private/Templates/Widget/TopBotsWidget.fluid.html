@@ -1,0 +1,76 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:layout name="Widget/Widget" />
+<f:section name="main">
+    <f:if condition="{bots}">
+        <f:then>
+            <div class="widget-table-wrapper">
+                <table class="widget-table table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topBots.column.bot" /></th>
+                            <th><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topBots.column.type" /></th>
+                            <th class="text-end"><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topBots.column.hits" /></th>
+                            <th class="text-end"><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topBots.column.trend" /></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <f:for each="{bots}" as="bot">
+                            <tr>
+                                <td>{bot.name}</td>
+                                <td>{bot.type}</td>
+                                <td class="text-end">{bot.hits}</td>
+                                <td class="text-end text-nowrap">
+                                    <f:if condition="{bot.trend.isNew}">
+                                        <f:then>
+                                            <span style="color: #28a745;">★ <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.trend.new" /></span>
+                                        </f:then>
+                                        <f:else>
+                                            <f:switch expression="{bot.trend.direction}">
+                                                <f:case value="up">
+                                                    <span style="color: #28a745;">▲ +{bot.trend.percent}%</span>
+                                                </f:case>
+                                                <f:case value="down">
+                                                    <span style="color: #dc3545;">▼ -{bot.trend.percent}%</span>
+                                                </f:case>
+                                                <f:defaultCase>
+                                                    <span style="color: #6c757d;">● 0%</span>
+                                                </f:defaultCase>
+                                            </f:switch>
+                                        </f:else>
+                                    </f:if>
+                                </td>
+                            </tr>
+                        </f:for>
+                    </tbody>
+                </table>
+            </div>
+        </f:then>
+        <f:else>
+            <div class="callout callout-info">
+                <div class="callout-icon">
+                    <span class="icon-emphasized">
+                        <core:icon identifier="actions-info-circle" />
+                    </span>
+                </div>
+                <div class="callout-content">
+                    <div class="callout-title">
+                        <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.noData" />
+                    </div>
+                </div>
+            </div>
+        </f:else>
+    </f:if>
+</f:section>
+<f:section name="footer">
+    <f:if condition="{siteInfo}">
+        <f:then>
+            <span style="display: inline-block; margin-top: 0.5rem;"><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.site" />: {siteInfo.name} ({siteInfo.uid})</span>
+        </f:then>
+        <f:else if="{hasMultipleSites}">
+            <span style="display: inline-block; margin-top: 0.5rem;"><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.site" />: <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.allSites" /></span>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

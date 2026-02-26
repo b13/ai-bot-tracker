@@ -139,10 +139,11 @@ final class PageModuleStatisticsListener
         $params = [...$pageIds, $startTs];
         $rows = $connection->executeQuery($sql, $params)->fetchAllAssociative();
 
-        // Fill in missing days with zero
+        // Fill in missing days with zero (including today)
         $result = [];
-        $current = new \DateTimeImmutable("@$startTs");
-        $end = new \DateTimeImmutable('today');
+        $tz = new \DateTimeZone(date_default_timezone_get());
+        $current = (new \DateTimeImmutable("-{$days} days midnight", $tz));
+        $end = new \DateTimeImmutable('today', $tz);
         $hitsByDate = [];
         foreach ($rows as $row) {
             $hitsByDate[$row['date']] = (int)$row['hits'];

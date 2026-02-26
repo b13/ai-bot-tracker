@@ -6,7 +6,7 @@
 <div class="ai-bot-tracker-stats" data-extension="ai_bot_tracker">
 	<div class="d-flex align-items-center gap-3 mb-2">
 		<strong>AI Bot Stats</strong>
-		<span class="badge bg-primary">{totalHits} total hits</span>
+		<span class="badge text-bg-info">{totalHits} total hits</span>
 	</div>
 
 	<div class="row">
@@ -24,7 +24,7 @@
 						<f:for each="{topBots}" as="bot">
 							<tr>
 								<td>{bot.bot_name}</td>
-								<td><span class="badge bg-secondary">{bot.bot_type}</span></td>
+								<td><span class="badge text-bg-secondary text-white">{bot.bot_type}</span></td>
 								<td class="text-end">{bot.hits}</td>
 							</tr>
 						</f:for>

@@ -7,7 +7,7 @@
 		"php": "^8.2",
 		"typo3/cms-core": "^14",
 		"typo3/cms-dashboard": "^14",
-		"b13/ai-bots-love-markdown": "^1.0",
+		"b13/ai-bots-love-markdown": "^0.2",
 		"b13/view-tracker": "^1.0",
 		"matomo/device-detector": "^6.0 || ^7.0"
 	},

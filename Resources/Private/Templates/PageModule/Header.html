@@ -1,0 +1,59 @@
+<html
+	xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+	data-namespace-typo3-fluid="true"
+>
+
+<div class="ai-bot-tracker-stats">
+	<div class="d-flex align-items-center gap-3 mb-2">
+		<strong>AI Bot Stats</strong>
+		<span class="badge bg-primary">{totalHits} total hits</span>
+	</div>
+
+	<div class="row">
+		<f:if condition="{topBots}">
+			<div class="col-md-6">
+				<table class="table table-sm table-striped mb-0">
+					<thead>
+						<tr>
+							<th>Bot</th>
+							<th>Type</th>
+							<th class="text-end">Hits</th>
+						</tr>
+					</thead>
+					<tbody>
+						<f:for each="{topBots}" as="bot">
+							<tr>
+								<td>{bot.bot_name}</td>
+								<td><span class="badge bg-secondary">{bot.bot_type}</span></td>
+								<td class="text-end">{bot.hits}</td>
+							</tr>
+						</f:for>
+					</tbody>
+				</table>
+			</div>
+		</f:if>
+
+		<f:if condition="{last7Days}">
+			<div class="col-md-6">
+				<table class="table table-sm mb-0">
+					<thead>
+						<tr>
+							<th>Last 7 days</th>
+							<th class="text-end">Hits</th>
+						</tr>
+					</thead>
+					<tbody>
+						<f:for each="{last7Days}" as="day">
+							<tr>
+								<td>{day.date}</td>
+								<td class="text-end">{day.hits}</td>
+							</tr>
+						</f:for>
+					</tbody>
+				</table>
+			</div>
+		</f:if>
+	</div>
+</div>
+
+</html>

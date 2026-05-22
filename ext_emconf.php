@@ -12,10 +12,10 @@ $EM_CONF[$_EXTKEY] = [
     'version' => '1.0.0',
     'constraints' => [
         'depends' => [
-            'typo3' => '14.0.0-14.99.99',
-            'ai_bots_love_markdown' => '1.0.0-1.99.99',
+            'typo3' => '13.0.0-14.99.99',
+            'ai_bots_love_markdown' => '0.2.0-0.99.99',
             'view_tracker' => '1.0.0-1.99.99',
-            'dashboard' => '14.0.0-14.99.99',
+            'dashboard' => '13.0.0-14.99.99',
         ],
         'conflicts' => [],
         'suggests' => [],

@@ -26,12 +26,18 @@ use Symfony\Component\DependencyInjection\Reference;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Dashboard\WidgetRegistry;
+use TYPO3\CMS\Dashboard\Widgets\WidgetRendererInterface;
 
 return function (ContainerConfigurator $configurator, ContainerBuilder $containerBuilder) {
     $services = $configurator->services();
 
-    // Only register dashboard widgets if the dashboard extension is installed
-    if ($containerBuilder->hasDefinition(WidgetRegistry::class) || $containerBuilder->hasAlias(WidgetRegistry::class)) {
+    // Dashboard widgets use the TYPO3 v14 widget API (WidgetRendererInterface / WidgetContext /
+    // WidgetResult), which does not exist on v13. Registering them on v13 would fatal at autoload
+    // time. Tracking itself still works on v13 via the AfterMarkdownConversionEvent listener.
+    $dashboardWidgetsSupported = interface_exists(WidgetRendererInterface::class)
+        && ($containerBuilder->hasDefinition(WidgetRegistry::class) || $containerBuilder->hasAlias(WidgetRegistry::class));
+
+    if ($dashboardWidgetsSupported) {
         // Ensure data providers have ConnectionPool
         $services->set(TopBotsDataProvider::class)
             ->arg('$connectionPool', new Reference(ConnectionPool::class));

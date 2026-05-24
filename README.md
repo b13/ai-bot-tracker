@@ -44,6 +44,11 @@ vendor/bin/typo3 database:updateschema
 4. **Raw tracking row** is written to `tx_ai_bot_tracker_count` with page ID,
    bot name, bot type, language, country, and timestamp.
 
+**For accurate per-hit counts**, set `ai_bots_love_markdown.cacheable: false`
+in your site's `settings.yaml`. Without it, a CDN may serve cached Markdown
+responses without reaching the origin and the tracker only sees the first hit
+per cached entry per edge location.
+
 Unlike `view-tracker`, this extension **intentionally tracks bot traffic** —
 that is its core purpose.
 

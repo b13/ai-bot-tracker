@@ -11,7 +11,7 @@ and how frequently.
 
 - PHP 8.2+
 - TYPO3 v13 or v14
-- `b13/ai-bots-love-markdown` ^0.2 || ^0.5
+- `b13/ai-bots-love-markdown` ^0.2 || ^0.5 || ^0.6
 - `b13/view-tracker` ^1.0
 - `matomo/device-detector` ^6.0 || ^7.0
 

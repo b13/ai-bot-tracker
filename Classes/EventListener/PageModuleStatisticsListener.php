@@ -15,10 +15,13 @@ namespace B13\AiBotTracker\EventListener;
 use B13\AiBotTracker\Storage\AggregatingAiBotStorage;
 use B13\AiBotTracker\Storage\AiBotDatabaseStorage;
 use Doctrine\DBAL\ParameterType;
+use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
+use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
 use TYPO3\CMS\Fluid\View\FluidViewAdapter;
@@ -37,6 +40,10 @@ final class PageModuleStatisticsListener
 
     public function __invoke(ModifyPageLayoutContentEvent $event): void
     {
+        if (!$this->isVisibleToCurrentUser($event->getRequest())) {
+            return;
+        }
+
         $id = (int)($event->getRequest()->getQueryParams()['id'] ?? 0);
         if ($id <= 0) {
             return;
@@ -74,6 +81,52 @@ final class PageModuleStatisticsListener
         ]);
 
         $event->addHeaderContent($view->render('Header'));
+    }
+
+    /**
+     * Gate the widget by BE user role + site setting. Admins always see it.
+     * Defaults preserve backwards compatibility: every non-admin sees it.
+     */
+    private function isVisibleToCurrentUser(ServerRequestInterface $request): bool
+    {
+        $beUser = $GLOBALS['BE_USER'] ?? null;
+        if (!$beUser instanceof BackendUserAuthentication) {
+            return false;
+        }
+        if ($beUser->isAdmin()) {
+            return true;
+        }
+
+        $site = $request->getAttribute('site');
+        if (!$site instanceof Site) {
+            // No site context (rare in the Page module) — fall back to visible.
+            return true;
+        }
+        $settings = $site->getSettings();
+
+        if ((bool)$settings->get('ai_bot_tracker.pageModuleStatistics.visibleForAdminsOnly', false)) {
+            return false;
+        }
+
+        $visibleForGroups = (string)$settings->get('ai_bot_tracker.pageModuleStatistics.visibleForGroups', '');
+        if ($visibleForGroups === '') {
+            return true;
+        }
+
+        $allowedGroupIds = array_filter(array_map(
+            'intval',
+            array_map('trim', explode(',', $visibleForGroups))
+        ));
+        if ($allowedGroupIds === []) {
+            return true;
+        }
+
+        $userGroupIds = array_map(
+            static fn(array $group): int => (int)($group['uid'] ?? 0),
+            $beUser->userGroups ?? []
+        );
+
+        return array_intersect($allowedGroupIds, $userGroupIds) !== [];
     }
 
     /**

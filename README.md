@@ -100,6 +100,40 @@ dashboard.
 
 All widgets support multi-site filtering when multiple site roots exist.
 
+## Page-module statistics visibility
+
+When the extension renders aggregated AI-bot hits in the Page-module header,
+the widget is visible to every backend user that can open the Page module by
+default. Two site settings narrow that audience. Admins always see the widget
+regardless of these settings.
+
+Import the site set in your `config/sites/<id>/config.yaml`:
+
+```yaml
+dependencies:
+  - b13/ai-bot-tracker
+```
+
+Then override in `config/sites/<id>/settings.yaml`:
+
+```yaml
+ai_bot_tracker:
+  pageModuleStatistics:
+    # Restrict to admin users only — every non-admin loses the widget.
+    visibleForAdminsOnly: true
+    # OR keep visibleForAdminsOnly: false and limit by BE user group UIDs.
+    # Empty (default) means no group restriction.
+    visibleForGroups: '12,17'
+```
+
+Behaviour matrix (non-admin users):
+
+| `visibleForAdminsOnly` | `visibleForGroups` | Non-admin sees widget? |
+|---|---|---|
+| `false` (default) | empty (default) | yes — backwards-compatible |
+| `false` | `'12,17'` | only if member of group 12 or 17 |
+| `true` | (ignored) | never |
+
 ## Database Tables
 
 | Table | Purpose |

@@ -1,0 +1,9 @@
+settings:
+  ai_bot_tracker.pageModuleStatistics.visibleForAdminsOnly:
+    type: bool
+    default: false
+    label: 'Restrict the AI-bot statistics widget in the Page module to admin users only. When true, the widget is hidden for every non-admin regardless of the visibleForGroups setting.'
+  ai_bot_tracker.pageModuleStatistics.visibleForGroups:
+    type: string
+    default: ''
+    label: 'Comma-separated BE user group UIDs that may see the AI-bot statistics widget in the Page module. Empty (default) means no group restriction — every non-admin sees it. Ignored when visibleForAdminsOnly is true. Admins always see the widget.'

@@ -19,7 +19,8 @@ use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
 use TYPO3\CMS\Core\Attribute\AsEventListener;
-use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
+use TYPO3\CMS\Core\Context\Context;
+use TYPO3\CMS\Core\Context\UserAspect;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\View\ViewFactoryData;
@@ -36,6 +37,7 @@ final class PageModuleStatisticsListener
         private readonly AggregatingAiBotStorage $storage,
         private readonly ConnectionPool $connectionPool,
         private readonly ViewFactoryInterface $viewFactory,
+        private readonly Context $context,
     ) {}
 
     public function __invoke(ModifyPageLayoutContentEvent $event): void
@@ -89,11 +91,11 @@ final class PageModuleStatisticsListener
      */
     private function isVisibleToCurrentUser(ServerRequestInterface $request): bool
     {
-        $beUser = $GLOBALS['BE_USER'] ?? null;
-        if (!$beUser instanceof BackendUserAuthentication) {
+        $userAspect = $this->context->getAspect('backend.user');
+        if (!$userAspect instanceof UserAspect || !$userAspect->isLoggedIn()) {
             return false;
         }
-        if ($beUser->isAdmin()) {
+        if ($userAspect->isAdmin()) {
             return true;
         }
 
@@ -121,12 +123,7 @@ final class PageModuleStatisticsListener
             return true;
         }
 
-        $userGroupIds = array_map(
-            static fn(array $group): int => (int)($group['uid'] ?? 0),
-            $beUser->userGroups ?? []
-        );
-
-        return array_intersect($allowedGroupIds, $userGroupIds) !== [];
+        return array_intersect($allowedGroupIds, $userAspect->getGroupIds()) !== [];
     }
 
     /**

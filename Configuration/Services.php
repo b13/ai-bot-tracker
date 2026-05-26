@@ -10,6 +10,7 @@ declare(strict_types=1);
  * of the License, or any later version.
  */
 
+use B13\AiBotTracker\Service\SiteRootRepository;
 use B13\AiBotTracker\Widgets\AiBotTimelineWidget;
 use B13\AiBotTracker\Widgets\BotTypeDistributionWidget;
 use B13\AiBotTracker\Widgets\CountryDistributionWidget;
@@ -60,7 +61,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(TopBotsWidget::class)
             ->arg('$dataProvider', new Reference(TopBotsDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 7,
                 'limit' => 10,
@@ -80,7 +81,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(TopBotsWidget::class)
             ->arg('$dataProvider', new Reference(TopBotsDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 30,
                 'limit' => 10,
@@ -100,7 +101,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(TopPagesWidget::class)
             ->arg('$dataProvider', new Reference(TopPagesDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 7,
                 'limit' => 10,
@@ -120,7 +121,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(TopPagesWidget::class)
             ->arg('$dataProvider', new Reference(TopPagesDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 30,
                 'limit' => 10,
@@ -140,7 +141,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(AiBotTimelineWidget::class)
             ->arg('$dataProvider', new Reference(AiBotTimelineDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 7,
             ])
@@ -159,7 +160,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(AiBotTimelineWidget::class)
             ->arg('$dataProvider', new Reference(AiBotTimelineDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 30,
             ])
@@ -178,7 +179,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(BotTypeDistributionWidget::class)
             ->arg('$dataProvider', new Reference(BotDimensionDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 7,
                 'dimension' => 'bot_type',
@@ -198,7 +199,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(BotTypeDistributionWidget::class)
             ->arg('$dataProvider', new Reference(BotDimensionDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 30,
                 'dimension' => 'bot_type',
@@ -218,7 +219,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(CountryDistributionWidget::class)
             ->arg('$dataProvider', new Reference(BotDimensionDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 7,
             ])
@@ -237,7 +238,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(CountryDistributionWidget::class)
             ->arg('$dataProvider', new Reference(BotDimensionDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 30,
             ])
@@ -280,7 +281,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(V13TopBotsWidget::class)
             ->arg('$dataProvider', new Reference(TopBotsDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 7,
                 'limit' => 10,
@@ -300,7 +301,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(V13TopBotsWidget::class)
             ->arg('$dataProvider', new Reference(TopBotsDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 30,
                 'limit' => 10,
@@ -320,7 +321,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(V13TopPagesWidget::class)
             ->arg('$dataProvider', new Reference(TopPagesDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 7,
                 'limit' => 10,
@@ -340,7 +341,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(V13TopPagesWidget::class)
             ->arg('$dataProvider', new Reference(TopPagesDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 30,
                 'limit' => 10,
@@ -360,7 +361,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(V13AiBotTimelineWidget::class)
             ->arg('$dataProvider', new Reference(AiBotTimelineDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 7,
             ])
@@ -379,7 +380,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->class(V13AiBotTimelineWidget::class)
             ->arg('$dataProvider', new Reference(AiBotTimelineDataProvider::class))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$connectionPool', new Reference(ConnectionPool::class))
+            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', [
                 'days' => 30,
             ])

@@ -12,13 +12,10 @@ declare(strict_types=1);
 
 namespace B13\AiBotTracker\Widgets;
 
+use B13\AiBotTracker\Service\SiteRootRepository;
 use B13\AiBotTracker\Widgets\Provider\TopBotsDataProvider;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
-use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3\CMS\Core\Database\Query\Restriction\DeletedRestriction;
-use TYPO3\CMS\Core\Database\Query\Restriction\HiddenRestriction;
 use TYPO3\CMS\Core\Settings\SettingDefinition;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Dashboard\Widgets\WidgetConfigurationInterface;
 use TYPO3\CMS\Dashboard\Widgets\WidgetContext;
 use TYPO3\CMS\Dashboard\Widgets\WidgetRendererInterface;
@@ -30,13 +27,13 @@ class TopBotsWidget implements WidgetRendererInterface
         private readonly WidgetConfigurationInterface $configuration,
         private readonly TopBotsDataProvider $dataProvider,
         private readonly BackendViewFactory $backendViewFactory,
-        private readonly ConnectionPool $connectionPool,
+        private readonly SiteRootRepository $siteRootRepository,
         private readonly array $options = [],
     ) {}
 
     public function getSettingsDefinitions(): array
     {
-        $siteRoots = $this->getSiteRoots();
+        $siteRoots = $this->siteRootRepository->getSiteRoots();
         if (count($siteRoots) <= 1) {
             return [];
         }
@@ -71,7 +68,7 @@ class TopBotsWidget implements WidgetRendererInterface
             $rootPageId = isset($this->options['rootPageId']) ? (int)$this->options['rootPageId'] : null;
         }
 
-        $siteRoots = $this->getSiteRoots();
+        $siteRoots = $this->siteRootRepository->getSiteRoots();
         $siteInfo = null;
         $hasMultipleSites = count($siteRoots) > 1;
 
@@ -98,25 +95,5 @@ class TopBotsWidget implements WidgetRendererInterface
             content: $view->render('Widget/TopBotsWidget'),
             refreshable: true,
         );
-    }
-
-    protected function getSiteRoots(): array
-    {
-        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('pages');
-        $queryBuilder->getRestrictions()
-            ->removeAll()
-            ->add(GeneralUtility::makeInstance(DeletedRestriction::class))
-            ->add(GeneralUtility::makeInstance(HiddenRestriction::class));
-
-        return $queryBuilder
-            ->select('uid', 'title')
-            ->from('pages')
-            ->where(
-                $queryBuilder->expr()->eq('is_siteroot', 1),
-                $queryBuilder->expr()->eq('sys_language_uid', 0)
-            )
-            ->orderBy('sorting')
-            ->executeQuery()
-            ->fetchAllAssociative();
     }
 }

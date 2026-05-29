@@ -20,7 +20,7 @@ use TYPO3\CMS\Dashboard\Widgets\WidgetConfigurationInterface;
 /**
  * v13 port of {@see \B13\AiBotTracker\Widgets\TopPagesWidget}.
  */
-final class TopPagesWidget extends AbstractV13AiBotWidget
+class TopPagesWidget extends AbstractV13AiBotWidget
 {
     public function __construct(
         WidgetConfigurationInterface $configuration,

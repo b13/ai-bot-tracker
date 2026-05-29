@@ -22,7 +22,7 @@ use TYPO3\CMS\Dashboard\Widgets\WidgetConfigurationInterface;
  * widget API has no per-widget settings UI — siteRoot is taken from
  * $options['rootPageId'] at service registration time.
  */
-final class TopBotsWidget extends AbstractV13AiBotWidget
+class TopBotsWidget extends AbstractV13AiBotWidget
 {
     public function __construct(
         WidgetConfigurationInterface $configuration,

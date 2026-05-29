@@ -19,7 +19,7 @@ use TYPO3\CMS\Dashboard\Widgets\WidgetConfigurationInterface;
 use TYPO3\CMS\Dashboard\Widgets\WidgetContext;
 use TYPO3\CMS\Dashboard\Widgets\WidgetResult;
 
-final class TopBotsWidget extends AbstractV14AiBotWidget
+class TopBotsWidget extends AbstractV14AiBotWidget
 {
     public function __construct(
         WidgetConfigurationInterface $configuration,

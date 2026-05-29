@@ -19,7 +19,7 @@ use TYPO3\CMS\Dashboard\Widgets\WidgetConfigurationInterface;
 use TYPO3\CMS\Dashboard\Widgets\WidgetContext;
 use TYPO3\CMS\Dashboard\Widgets\WidgetResult;
 
-final class CountryDistributionWidget extends AbstractV14ChartWidget
+class CountryDistributionWidget extends AbstractV14ChartWidget
 {
     public function __construct(
         WidgetConfigurationInterface $configuration,

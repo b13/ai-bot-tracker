@@ -23,7 +23,7 @@ use TYPO3\CMS\Dashboard\Widgets\WidgetConfigurationInterface;
  * — present on both v13 and v14 — so the same Fluid template and
  * graphConfig payload apply unchanged.
  */
-final class AiBotTimelineWidget extends AbstractV13ChartWidget
+class AiBotTimelineWidget extends AbstractV13ChartWidget
 {
     public function __construct(
         WidgetConfigurationInterface $configuration,

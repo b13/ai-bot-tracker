@@ -15,83 +15,25 @@ namespace B13\AiBotTracker\Widgets;
 use B13\AiBotTracker\Service\SiteRootRepository;
 use B13\AiBotTracker\Widgets\Provider\AiBotTimelineDataProvider;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
-use TYPO3\CMS\Core\Page\JavaScriptModuleInstruction;
-use TYPO3\CMS\Core\Settings\SettingDefinition;
-use TYPO3\CMS\Dashboard\Widgets\AdditionalCssInterface;
-use TYPO3\CMS\Dashboard\Widgets\EventDataInterface;
-use TYPO3\CMS\Dashboard\Widgets\JavaScriptInterface;
 use TYPO3\CMS\Dashboard\Widgets\WidgetConfigurationInterface;
 use TYPO3\CMS\Dashboard\Widgets\WidgetContext;
-use TYPO3\CMS\Dashboard\Widgets\WidgetRendererInterface;
 use TYPO3\CMS\Dashboard\Widgets\WidgetResult;
 
-class AiBotTimelineWidget implements WidgetRendererInterface, EventDataInterface, AdditionalCssInterface, JavaScriptInterface
+final class AiBotTimelineWidget extends AbstractV14ChartWidget
 {
-    private ?WidgetContext $context = null;
-
     public function __construct(
-        private readonly WidgetConfigurationInterface $configuration,
+        WidgetConfigurationInterface $configuration,
         private readonly AiBotTimelineDataProvider $dataProvider,
-        private readonly BackendViewFactory $backendViewFactory,
-        private readonly SiteRootRepository $siteRootRepository,
-        private readonly array $options = [],
-    ) {}
-
-    public function getSettingsDefinitions(): array
-    {
-        $siteRoots = $this->siteRootRepository->getSiteRoots();
-        if (count($siteRoots) <= 1) {
-            return [];
-        }
-
-        $enum = [0 => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.setting.siteRoot.allSites'];
-        foreach ($siteRoots as $siteRoot) {
-            $enum[$siteRoot['uid']] = $siteRoot['title'] . ' [' . $siteRoot['uid'] . ']';
-        }
-
-        return [
-            new SettingDefinition(
-                key: 'siteRoot',
-                type: 'int',
-                default: (int)($this->options['rootPageId'] ?? 0),
-                label: 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.setting.siteRoot.label',
-                description: 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.setting.siteRoot.description',
-                enum: $enum,
-            ),
-        ];
+        BackendViewFactory $backendViewFactory,
+        SiteRootRepository $siteRootRepository,
+        array $options = [],
+    ) {
+        parent::__construct($configuration, $backendViewFactory, $siteRootRepository, $options);
     }
 
     public function renderWidget(WidgetContext $context): WidgetResult
     {
-        $this->context = $context;
-
-        $rootPageId = $this->resolveRootPageId($context);
-
-        $siteRoots = $this->siteRootRepository->getSiteRoots();
-        $siteInfo = null;
-        $hasMultipleSites = count($siteRoots) > 1;
-
-        if ($rootPageId !== null) {
-            foreach ($siteRoots as $siteRoot) {
-                if ((int)$siteRoot['uid'] === $rootPageId) {
-                    $siteInfo = ['name' => $siteRoot['title'], 'uid' => $siteRoot['uid']];
-                    break;
-                }
-            }
-        }
-
-        $view = $this->backendViewFactory->create($context->request, ['typo3/cms-dashboard', 'b13/ai-bot-tracker']);
-        $view->assignMultiple([
-            'options' => $this->options,
-            'configuration' => $this->configuration,
-            'siteInfo' => $siteInfo,
-            'hasMultipleSites' => $hasMultipleSites,
-        ]);
-
-        return new WidgetResult(
-            content: $view->render('Widget/AiBotTimelineWidget'),
-            refreshable: true,
-        );
+        return $this->renderChartShell($context, 'Widget/AiBotTimelineWidget');
     }
 
     public function getEventData(): array
@@ -129,30 +71,5 @@ class AiBotTimelineWidget implements WidgetRendererInterface, EventDataInterface
                 'data' => $this->dataProvider->getChartData($days, $rootPageId),
             ],
         ];
-    }
-
-    public function getCssFiles(): array
-    {
-        return [];
-    }
-
-    public function getJavaScriptModuleInstructions(): array
-    {
-        return [
-            JavaScriptModuleInstruction::create('@typo3/dashboard/contrib/chartjs.js'),
-            JavaScriptModuleInstruction::create('@typo3/dashboard/chart-initializer.js'),
-        ];
-    }
-
-    private function resolveRootPageId(?WidgetContext $context): ?int
-    {
-        $rootPageId = null;
-        if ($context !== null && $context->settings->has('siteRoot')) {
-            $rootPageId = (int)$context->settings->get('siteRoot');
-        }
-        if ($rootPageId === 0 || $rootPageId === null) {
-            $rootPageId = isset($this->options['rootPageId']) ? (int)$this->options['rootPageId'] : null;
-        }
-        return $rootPageId;
     }
 }

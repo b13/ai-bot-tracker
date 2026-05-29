@@ -26,6 +26,7 @@ use B13\AiBotTracker\Widgets\V13\TopBotsWidget as V13TopBotsWidget;
 use B13\AiBotTracker\Widgets\V13\TopPagesWidget as V13TopPagesWidget;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symfony\Component\DependencyInjection\Loader\Configurator\ServicesConfigurator;
 use Symfony\Component\DependencyInjection\Reference;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -42,217 +43,155 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
         return;
     }
 
-    // Data providers are version-agnostic and used by both the v14 widgets in
+    // Data providers — version-agnostic, used by both the v14 widgets in
     // Classes/Widgets/ and the v13 ports in Classes/Widgets/V13/.
-    $services->set(TopBotsDataProvider::class)
-        ->arg('$connectionPool', new Reference(ConnectionPool::class));
+    foreach ([TopBotsDataProvider::class, BotDimensionDataProvider::class, AiBotTimelineDataProvider::class] as $provider) {
+        $services->set($provider)
+            ->arg('$connectionPool', new Reference(ConnectionPool::class));
+    }
 
-    $services->set(BotDimensionDataProvider::class)
-        ->arg('$connectionPool', new Reference(ConnectionPool::class));
+    // Widget registration table. The v14/v13 difference is the widget class
+    // reference — every other field (icon, tile size, data provider, $options)
+    // is identical across the two surfaces.
+    //
+    // v13 entries are null where no v13 port exists: BotType / Country
+    // distribution depend on the per-widget settings UI v13 lacks, and
+    // SinglePageAiBotWidget has a different constructor signature and is
+    // registered explicitly below.
+    $widgets = [
+        [
+            'identifier'   => 'topBotsLast7Days',
+            'classV14'     => TopBotsWidget::class,
+            'classV13'     => V13TopBotsWidget::class,
+            'dataProvider' => TopBotsDataProvider::class,
+            'options'      => ['days' => 7, 'limit' => 10],
+            'icon'         => 'content-widget-list',
+            'height'       => 'medium',
+            'width'        => 'small',
+        ],
+        [
+            'identifier'   => 'topBotsLast30Days',
+            'classV14'     => TopBotsWidget::class,
+            'classV13'     => V13TopBotsWidget::class,
+            'dataProvider' => TopBotsDataProvider::class,
+            'options'      => ['days' => 30, 'limit' => 10],
+            'icon'         => 'content-widget-list',
+            'height'       => 'medium',
+            'width'        => 'small',
+        ],
+        [
+            'identifier'   => 'topPagesLast7Days',
+            'classV14'     => TopPagesWidget::class,
+            'classV13'     => V13TopPagesWidget::class,
+            'dataProvider' => TopPagesDataProvider::class,
+            'options'      => ['days' => 7, 'limit' => 10],
+            'icon'         => 'content-widget-list',
+            'height'       => 'medium',
+            'width'        => 'small',
+        ],
+        [
+            'identifier'   => 'topPagesLast30Days',
+            'classV14'     => TopPagesWidget::class,
+            'classV13'     => V13TopPagesWidget::class,
+            'dataProvider' => TopPagesDataProvider::class,
+            'options'      => ['days' => 30, 'limit' => 10],
+            'icon'         => 'content-widget-list',
+            'height'       => 'medium',
+            'width'        => 'small',
+        ],
+        [
+            'identifier'   => 'timelineLast7Days',
+            'classV14'     => AiBotTimelineWidget::class,
+            'classV13'     => V13AiBotTimelineWidget::class,
+            'dataProvider' => AiBotTimelineDataProvider::class,
+            'options'      => ['days' => 7],
+            'icon'         => 'content-widget-chart-bar',
+            'height'       => 'medium',
+            'width'        => 'medium',
+        ],
+        [
+            'identifier'   => 'timelineLast30Days',
+            'classV14'     => AiBotTimelineWidget::class,
+            'classV13'     => V13AiBotTimelineWidget::class,
+            'dataProvider' => AiBotTimelineDataProvider::class,
+            'options'      => ['days' => 30],
+            'icon'         => 'content-widget-chart-bar',
+            'height'       => 'medium',
+            'width'        => 'medium',
+        ],
+        [
+            'identifier'   => 'botTypeLast7Days',
+            'classV14'     => BotTypeDistributionWidget::class,
+            'classV13'     => null,
+            'dataProvider' => BotDimensionDataProvider::class,
+            'options'      => ['days' => 7, 'dimension' => 'bot_type'],
+            'icon'         => 'content-widget-chart-pie',
+            'height'       => 'medium',
+            'width'        => 'medium',
+        ],
+        [
+            'identifier'   => 'botTypeLast30Days',
+            'classV14'     => BotTypeDistributionWidget::class,
+            'classV13'     => null,
+            'dataProvider' => BotDimensionDataProvider::class,
+            'options'      => ['days' => 30, 'dimension' => 'bot_type'],
+            'icon'         => 'content-widget-chart-pie',
+            'height'       => 'medium',
+            'width'        => 'medium',
+        ],
+        [
+            'identifier'   => 'countryLast7Days',
+            'classV14'     => CountryDistributionWidget::class,
+            'classV13'     => null,
+            'dataProvider' => BotDimensionDataProvider::class,
+            'options'      => ['days' => 7],
+            'icon'         => 'content-widget-chart-pie',
+            'height'       => 'medium',
+            'width'        => 'medium',
+        ],
+        [
+            'identifier'   => 'countryLast30Days',
+            'classV14'     => CountryDistributionWidget::class,
+            'classV13'     => null,
+            'dataProvider' => BotDimensionDataProvider::class,
+            'options'      => ['days' => 30],
+            'icon'         => 'content-widget-chart-pie',
+            'height'       => 'medium',
+            'width'        => 'medium',
+        ],
+    ];
 
-    $services->set(AiBotTimelineDataProvider::class)
-        ->arg('$connectionPool', new Reference(ConnectionPool::class));
-
-    if (interface_exists(WidgetRendererInterface::class)) {
-        // TYPO3 v14 widget surface — full set of 11 widgets with per-widget settings UI.
-
-        // Widget: Top AI Bots - Last 7 Days
-        $services->set('dashboard.widget.aibottracker.topBotsLast7Days')
-            ->class(TopBotsWidget::class)
-            ->arg('$dataProvider', new Reference(TopBotsDataProvider::class))
+    $registerWidget = static function (ServicesConfigurator $services, array $widget, string $widgetClass): void {
+        $services->set('dashboard.widget.aibottracker.' . $widget['identifier'])
+            ->class($widgetClass)
+            ->arg('$dataProvider', new Reference($widget['dataProvider']))
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
             ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 7,
-                'limit' => 10,
-            ])
+            ->arg('$options', $widget['options'])
             ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-topBotsLast7Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topBotsLast7Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topBotsLast7Days.description',
-                'iconIdentifier' => 'content-widget-list',
-                'height' => 'medium',
-                'width' => 'small',
+                'identifier'     => 'aibottracker-' . $widget['identifier'],
+                'groupNames'     => 'aibottracker',
+                'title'          => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.' . $widget['identifier'] . '.title',
+                'description'    => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.' . $widget['identifier'] . '.description',
+                'iconIdentifier' => $widget['icon'],
+                'height'         => $widget['height'],
+                'width'          => $widget['width'],
             ]);
+    };
 
-        // Widget: Top AI Bots - Last 30 Days
-        $services->set('dashboard.widget.aibottracker.topBotsLast30Days')
-            ->class(TopBotsWidget::class)
-            ->arg('$dataProvider', new Reference(TopBotsDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 30,
-                'limit' => 10,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-topBotsLast30Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topBotsLast30Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topBotsLast30Days.description',
-                'iconIdentifier' => 'content-widget-list',
-                'height' => 'medium',
-                'width' => 'small',
-            ]);
+    $isV14 = interface_exists(WidgetRendererInterface::class);
 
-        // Widget: Top Pages for AI - Last 7 Days
-        $services->set('dashboard.widget.aibottracker.topPagesLast7Days')
-            ->class(TopPagesWidget::class)
-            ->arg('$dataProvider', new Reference(TopPagesDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 7,
-                'limit' => 10,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-topPagesLast7Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topPagesLast7Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topPagesLast7Days.description',
-                'iconIdentifier' => 'content-widget-list',
-                'height' => 'medium',
-                'width' => 'small',
-            ]);
+    foreach ($widgets as $widget) {
+        $widgetClass = $isV14 ? $widget['classV14'] : $widget['classV13'];
+        if ($widgetClass !== null) {
+            $registerWidget($services, $widget, $widgetClass);
+        }
+    }
 
-        // Widget: Top Pages for AI - Last 30 Days
-        $services->set('dashboard.widget.aibottracker.topPagesLast30Days')
-            ->class(TopPagesWidget::class)
-            ->arg('$dataProvider', new Reference(TopPagesDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 30,
-                'limit' => 10,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-topPagesLast30Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topPagesLast30Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topPagesLast30Days.description',
-                'iconIdentifier' => 'content-widget-list',
-                'height' => 'medium',
-                'width' => 'small',
-            ]);
-
-        // Widget: AI Hits Timeline - Last 7 Days
-        $services->set('dashboard.widget.aibottracker.timelineLast7Days')
-            ->class(AiBotTimelineWidget::class)
-            ->arg('$dataProvider', new Reference(AiBotTimelineDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 7,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-timelineLast7Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.timelineLast7Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.timelineLast7Days.description',
-                'iconIdentifier' => 'content-widget-chart-bar',
-                'height' => 'medium',
-                'width' => 'medium',
-            ]);
-
-        // Widget: AI Hits Timeline - Last 30 Days
-        $services->set('dashboard.widget.aibottracker.timelineLast30Days')
-            ->class(AiBotTimelineWidget::class)
-            ->arg('$dataProvider', new Reference(AiBotTimelineDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 30,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-timelineLast30Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.timelineLast30Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.timelineLast30Days.description',
-                'iconIdentifier' => 'content-widget-chart-bar',
-                'height' => 'medium',
-                'width' => 'medium',
-            ]);
-
-        // Widget: Bot Type Distribution - Last 7 Days
-        $services->set('dashboard.widget.aibottracker.botTypeLast7Days')
-            ->class(BotTypeDistributionWidget::class)
-            ->arg('$dataProvider', new Reference(BotDimensionDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 7,
-                'dimension' => 'bot_type',
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-botTypeLast7Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.botTypeLast7Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.botTypeLast7Days.description',
-                'iconIdentifier' => 'content-widget-chart-pie',
-                'height' => 'medium',
-                'width' => 'medium',
-            ]);
-
-        // Widget: Bot Type Distribution - Last 30 Days
-        $services->set('dashboard.widget.aibottracker.botTypeLast30Days')
-            ->class(BotTypeDistributionWidget::class)
-            ->arg('$dataProvider', new Reference(BotDimensionDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 30,
-                'dimension' => 'bot_type',
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-botTypeLast30Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.botTypeLast30Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.botTypeLast30Days.description',
-                'iconIdentifier' => 'content-widget-chart-pie',
-                'height' => 'medium',
-                'width' => 'medium',
-            ]);
-
-        // Widget: Country Distribution - Last 7 Days
-        $services->set('dashboard.widget.aibottracker.countryLast7Days')
-            ->class(CountryDistributionWidget::class)
-            ->arg('$dataProvider', new Reference(BotDimensionDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 7,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-countryLast7Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.countryLast7Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.countryLast7Days.description',
-                'iconIdentifier' => 'content-widget-chart-pie',
-                'height' => 'medium',
-                'width' => 'medium',
-            ]);
-
-        // Widget: Country Distribution - Last 30 Days
-        $services->set('dashboard.widget.aibottracker.countryLast30Days')
-            ->class(CountryDistributionWidget::class)
-            ->arg('$dataProvider', new Reference(BotDimensionDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 30,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-countryLast30Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.countryLast30Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.countryLast30Days.description',
-                'iconIdentifier' => 'content-widget-chart-pie',
-                'height' => 'medium',
-                'width' => 'medium',
-            ]);
-
-        // Widget: Single Page AI Tracker
+    // SinglePageAiBotWidget is v14-only and uses ConnectionPool directly
+    // instead of the (provider, siteRootRepository) pair the others share,
+    // so it stays registered explicitly outside the table.
+    if ($isV14) {
         $services->set('dashboard.widget.aibottracker.singlePageTracker')
             ->class(SinglePageAiBotWidget::class)
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
@@ -261,137 +200,13 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
                 'days' => 7,
             ])
             ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-singlePageTracker',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.singlePage.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.singlePage.description',
+                'identifier'     => 'aibottracker-singlePageTracker',
+                'groupNames'     => 'aibottracker',
+                'title'          => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.singlePage.title',
+                'description'    => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.singlePage.description',
                 'iconIdentifier' => 'content-widget-chart-bar',
-                'height' => 'large',
-                'width' => 'medium',
-            ]);
-    } else {
-        // TYPO3 v13 fallback widget surface — ports of TopBots, TopPages, and AiBotTimeline only.
-        // The four remaining v14 widgets (BotType / Country distribution, SinglePage) are not
-        // ported because their value either overlaps with the ported set or relies on the
-        // per-widget settings UI that does not exist in v13. siteRoot can still be pinned per
-        // widget instance via the $options['rootPageId'] constructor argument.
-
-        // Widget (v13): Top AI Bots - Last 7 Days
-        $services->set('dashboard.widget.aibottracker.topBotsLast7Days')
-            ->class(V13TopBotsWidget::class)
-            ->arg('$dataProvider', new Reference(TopBotsDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 7,
-                'limit' => 10,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-topBotsLast7Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topBotsLast7Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topBotsLast7Days.description',
-                'iconIdentifier' => 'content-widget-list',
-                'height' => 'medium',
-                'width' => 'small',
-            ]);
-
-        // Widget (v13): Top AI Bots - Last 30 Days
-        $services->set('dashboard.widget.aibottracker.topBotsLast30Days')
-            ->class(V13TopBotsWidget::class)
-            ->arg('$dataProvider', new Reference(TopBotsDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 30,
-                'limit' => 10,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-topBotsLast30Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topBotsLast30Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topBotsLast30Days.description',
-                'iconIdentifier' => 'content-widget-list',
-                'height' => 'medium',
-                'width' => 'small',
-            ]);
-
-        // Widget (v13): Top Pages for AI - Last 7 Days
-        $services->set('dashboard.widget.aibottracker.topPagesLast7Days')
-            ->class(V13TopPagesWidget::class)
-            ->arg('$dataProvider', new Reference(TopPagesDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 7,
-                'limit' => 10,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-topPagesLast7Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topPagesLast7Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topPagesLast7Days.description',
-                'iconIdentifier' => 'content-widget-list',
-                'height' => 'medium',
-                'width' => 'small',
-            ]);
-
-        // Widget (v13): Top Pages for AI - Last 30 Days
-        $services->set('dashboard.widget.aibottracker.topPagesLast30Days')
-            ->class(V13TopPagesWidget::class)
-            ->arg('$dataProvider', new Reference(TopPagesDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 30,
-                'limit' => 10,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-topPagesLast30Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topPagesLast30Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.topPagesLast30Days.description',
-                'iconIdentifier' => 'content-widget-list',
-                'height' => 'medium',
-                'width' => 'small',
-            ]);
-
-        // Widget (v13): AI Hits Timeline - Last 7 Days
-        $services->set('dashboard.widget.aibottracker.timelineLast7Days')
-            ->class(V13AiBotTimelineWidget::class)
-            ->arg('$dataProvider', new Reference(AiBotTimelineDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 7,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-timelineLast7Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.timelineLast7Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.timelineLast7Days.description',
-                'iconIdentifier' => 'content-widget-chart-bar',
-                'height' => 'medium',
-                'width' => 'medium',
-            ]);
-
-        // Widget (v13): AI Hits Timeline - Last 30 Days
-        $services->set('dashboard.widget.aibottracker.timelineLast30Days')
-            ->class(V13AiBotTimelineWidget::class)
-            ->arg('$dataProvider', new Reference(AiBotTimelineDataProvider::class))
-            ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
-            ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
-            ->arg('$options', [
-                'days' => 30,
-            ])
-            ->tag('dashboard.widget', [
-                'identifier' => 'aibottracker-timelineLast30Days',
-                'groupNames' => 'aibottracker',
-                'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.timelineLast30Days.title',
-                'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.timelineLast30Days.description',
-                'iconIdentifier' => 'content-widget-chart-bar',
-                'height' => 'medium',
-                'width' => 'medium',
+                'height'         => 'large',
+                'width'          => 'medium',
             ]);
     }
 };

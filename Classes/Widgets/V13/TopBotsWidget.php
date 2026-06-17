@@ -14,53 +14,32 @@ namespace B13\AiBotTracker\Widgets\V13;
 
 use B13\AiBotTracker\Service\SiteRootRepository;
 use B13\AiBotTracker\Widgets\Provider\TopBotsDataProvider;
-use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
-use TYPO3\CMS\Dashboard\Widgets\RequestAwareWidgetInterface;
 use TYPO3\CMS\Dashboard\Widgets\WidgetConfigurationInterface;
-use TYPO3\CMS\Dashboard\Widgets\WidgetInterface;
 
 /**
- * v13 port of {@see \B13\AiBotTracker\Widgets\TopBotsWidget}. Uses the older
- * TYPO3 v13 widget API (WidgetInterface + RequestAwareWidgetInterface) which
- * has no per-widget settings UI — siteRoot is taken from $options['rootPageId']
- * only.
+ * v13 port of {@see \B13\AiBotTracker\Widgets\TopBotsWidget}. v13's
+ * widget API has no per-widget settings UI — siteRoot is taken from
+ * $options['rootPageId'] at service registration time.
  */
-class TopBotsWidget implements WidgetInterface, RequestAwareWidgetInterface
+class TopBotsWidget extends AbstractV13AiBotWidget
 {
-    private ServerRequestInterface $request;
-
     public function __construct(
-        private readonly WidgetConfigurationInterface $configuration,
+        WidgetConfigurationInterface $configuration,
         private readonly TopBotsDataProvider $dataProvider,
-        private readonly BackendViewFactory $backendViewFactory,
-        private readonly SiteRootRepository $siteRootRepository,
-        private readonly array $options = [],
-    ) {}
-
-    public function setRequest(ServerRequestInterface $request): void
-    {
-        $this->request = $request;
+        BackendViewFactory $backendViewFactory,
+        SiteRootRepository $siteRootRepository,
+        array $options = [],
+    ) {
+        parent::__construct($configuration, $backendViewFactory, $siteRootRepository, $options);
     }
 
     public function renderWidgetContent(): string
     {
         $days = (int)($this->options['days'] ?? 30);
         $limit = (int)($this->options['limit'] ?? 10);
-        $rootPageId = isset($this->options['rootPageId']) ? (int)$this->options['rootPageId'] : null;
-
-        $siteRoots = $this->siteRootRepository->getSiteRoots();
-        $siteInfo = null;
-        $hasMultipleSites = count($siteRoots) > 1;
-
-        if ($rootPageId !== null) {
-            foreach ($siteRoots as $siteRoot) {
-                if ((int)$siteRoot['uid'] === $rootPageId) {
-                    $siteInfo = ['name' => $siteRoot['title'], 'uid' => $siteRoot['uid']];
-                    break;
-                }
-            }
-        }
+        $rootPageId = $this->rootPageIdFromOptions();
+        $siteContext = $this->resolveSiteContext($rootPageId);
 
         $view = $this->backendViewFactory->create($this->request, ['typo3/cms-dashboard', 'b13/ai-bot-tracker']);
         $view->assignMultiple([
@@ -68,15 +47,9 @@ class TopBotsWidget implements WidgetInterface, RequestAwareWidgetInterface
             'options' => $this->options,
             'configuration' => $this->configuration,
             'days' => $days,
-            'siteInfo' => $siteInfo,
-            'hasMultipleSites' => $hasMultipleSites,
+            ...$siteContext,
         ]);
 
         return $view->render('Widget/TopBotsWidget');
-    }
-
-    public function getOptions(): array
-    {
-        return $this->options;
     }
 }

@@ -15,71 +15,28 @@ namespace B13\AiBotTracker\Widgets;
 use B13\AiBotTracker\Service\SiteRootRepository;
 use B13\AiBotTracker\Widgets\Provider\TopBotsDataProvider;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
-use TYPO3\CMS\Core\Settings\SettingDefinition;
 use TYPO3\CMS\Dashboard\Widgets\WidgetConfigurationInterface;
 use TYPO3\CMS\Dashboard\Widgets\WidgetContext;
-use TYPO3\CMS\Dashboard\Widgets\WidgetRendererInterface;
 use TYPO3\CMS\Dashboard\Widgets\WidgetResult;
 
-class TopBotsWidget implements WidgetRendererInterface
+class TopBotsWidget extends AbstractV14AiBotWidget
 {
     public function __construct(
-        private readonly WidgetConfigurationInterface $configuration,
+        WidgetConfigurationInterface $configuration,
         private readonly TopBotsDataProvider $dataProvider,
-        private readonly BackendViewFactory $backendViewFactory,
-        private readonly SiteRootRepository $siteRootRepository,
-        private readonly array $options = [],
-    ) {}
-
-    public function getSettingsDefinitions(): array
-    {
-        $siteRoots = $this->siteRootRepository->getSiteRoots();
-        if (count($siteRoots) <= 1) {
-            return [];
-        }
-
-        $enum = [0 => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.setting.siteRoot.allSites'];
-        foreach ($siteRoots as $siteRoot) {
-            $enum[$siteRoot['uid']] = $siteRoot['title'] . ' [' . $siteRoot['uid'] . ']';
-        }
-
-        return [
-            new SettingDefinition(
-                key: 'siteRoot',
-                type: 'int',
-                default: (int)($this->options['rootPageId'] ?? 0),
-                label: 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.setting.siteRoot.label',
-                description: 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.setting.siteRoot.description',
-                enum: $enum,
-            ),
-        ];
+        BackendViewFactory $backendViewFactory,
+        SiteRootRepository $siteRootRepository,
+        array $options = [],
+    ) {
+        parent::__construct($configuration, $backendViewFactory, $siteRootRepository, $options);
     }
 
     public function renderWidget(WidgetContext $context): WidgetResult
     {
         $days = (int)($this->options['days'] ?? 30);
         $limit = (int)($this->options['limit'] ?? 10);
-
-        $rootPageId = null;
-        if ($context->settings->has('siteRoot')) {
-            $rootPageId = (int)$context->settings->get('siteRoot');
-        }
-        if ($rootPageId === 0 || $rootPageId === null) {
-            $rootPageId = isset($this->options['rootPageId']) ? (int)$this->options['rootPageId'] : null;
-        }
-
-        $siteRoots = $this->siteRootRepository->getSiteRoots();
-        $siteInfo = null;
-        $hasMultipleSites = count($siteRoots) > 1;
-
-        if ($rootPageId !== null) {
-            foreach ($siteRoots as $siteRoot) {
-                if ((int)$siteRoot['uid'] === $rootPageId) {
-                    $siteInfo = ['name' => $siteRoot['title'], 'uid' => $siteRoot['uid']];
-                    break;
-                }
-            }
-        }
+        $rootPageId = $this->resolveRootPageId($context);
+        $siteContext = $this->resolveSiteContext($rootPageId);
 
         $view = $this->backendViewFactory->create($context->request, ['typo3/cms-dashboard', 'b13/ai-bot-tracker']);
         $view->assignMultiple([
@@ -87,8 +44,7 @@ class TopBotsWidget implements WidgetRendererInterface
             'options' => $this->options,
             'configuration' => $this->configuration,
             'days' => $days,
-            'siteInfo' => $siteInfo,
-            'hasMultipleSites' => $hasMultipleSites,
+            ...$siteContext,
         ]);
 
         return new WidgetResult(

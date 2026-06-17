@@ -10,8 +10,8 @@ and how frequently.
 ## Requirements
 
 - PHP 8.2+
-- TYPO3 v14
-- `b13/ai-bots-love-markdown` ^1.0
+- TYPO3 v13 or v14
+- `b13/ai-bots-love-markdown` ^0.2 || ^0.5 || ^0.6
 - `b13/view-tracker` ^1.0
 - `matomo/device-detector` ^6.0 || ^7.0
 
@@ -43,6 +43,11 @@ vendor/bin/typo3 database:updateschema
    automatically.
 4. **Raw tracking row** is written to `tx_ai_bot_tracker_count` with page ID,
    bot name, bot type, language, country, and timestamp.
+
+**For accurate per-hit counts**, set `ai_bots_love_markdown.cacheable: false`
+in your site's `settings.yaml`. Without it, a CDN may serve cached Markdown
+responses without reaching the origin and the tracker only sees the first hit
+per cached entry per edge location.
 
 Unlike `view-tracker`, this extension **intentionally tracks bot traffic** —
 that is its core purpose.

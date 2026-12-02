@@ -141,6 +141,18 @@ final class MeasurementNoticeProviderTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function fewCdnRowsAreIgnored(): void
+    {
+        $this->addRows(1, 'ai_crawler', self::NOW - self::DAY, 'cloudflare');
+        $this->addRows(20, 'ai_crawler', self::NOW - self::DAY);
+
+        $notices = $this->subject([$this->site(false)])->getNotices(30, null, self::NOW);
+
+        self::assertSame('', $notices['cdn']);
+        self::assertFalse($notices['cdnLowerBound']);
+    }
+
+    #[Test]
     public function oldCdnRowsAreIgnored(): void
     {
         $this->addRows(1, 'ai_crawler', self::NOW - 40 * self::DAY, 'cloudflare');

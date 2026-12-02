@@ -44,6 +44,13 @@ class MeasurementNoticeProvider
      */
     private const SPIKE_MIN_FETCHES = 20;
 
+    /**
+     * A CDN counts as detected when at least this share of the fetches came
+     * through it, so that a few requests with a forged header do not trigger
+     * the notice.
+     */
+    private const CDN_MIN_SHARE = 0.05;
+
     /** @var array<string, array<string, mixed>> */
     private array $cache = [];
 
@@ -83,6 +90,9 @@ class MeasurementNoticeProvider
         $cdnTotals = $this->dimensionDataProvider->getTotals('cdn', $startTs, null, $rootPageId);
         arsort($cdnTotals);
         $cdn = (string)(array_key_first($cdnTotals) ?? '');
+        if ($cdn !== '' && $cdnTotals[$cdn] < $total * self::CDN_MIN_SHARE) {
+            $cdn = '';
+        }
 
         return $this->cache[$cacheKey] = [
             'total' => $total,

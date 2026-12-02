@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace B13\AiBotTracker\Widgets;
 
 use B13\AiBotTracker\Service\SiteRootRepository;
+use B13\AiBotTracker\Widgets\Provider\MeasurementNoticeProvider;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Dashboard\Widgets\WidgetConfigurationInterface;
 
@@ -31,6 +32,28 @@ abstract class AbstractAiBotWidget
         protected readonly SiteRootRepository $siteRootRepository,
         protected readonly array $options = [],
     ) {}
+
+    protected ?MeasurementNoticeProvider $measurementNoticeProvider = null;
+
+    public function setMeasurementNoticeProvider(MeasurementNoticeProvider $measurementNoticeProvider): void
+    {
+        $this->measurementNoticeProvider = $measurementNoticeProvider;
+    }
+
+    /**
+     * Everything the shared widget footer needs: the site line and the
+     * notes on what the numbers do not cover.
+     *
+     * @return array{siteInfo: array{name: string, uid: int}|null, hasMultipleSites: bool, measurement: array<string, mixed>|null}
+     */
+    protected function resolveFooterContext(?int $rootPageId): array
+    {
+        $days = (int)($this->options['days'] ?? 30);
+        return [
+            ...$this->resolveSiteContext($rootPageId),
+            'measurement' => $this->measurementNoticeProvider?->getNotices($days, $rootPageId),
+        ];
+    }
 
     /**
      * @return array{siteInfo: array{name: string, uid: int}|null, hasMultipleSites: bool}

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" target-language="de" datatype="plaintext">
+        <header/>
+        <body>
+            <trans-unit id="widget.topBotsLast7Days.title">
+                <source>Top AI Bots (Last 7 Days)</source>
+                <target>Top-KI-Bots (letzte 7 Tage)</target>
+            </trans-unit>
+            <trans-unit id="widget.topBotsLast7Days.description">
+                <source>Shows the bots that fetched the most pages in the last 7 days.</source>
+                <target>Zeigt die Bots, die in den letzten 7 Tagen die meisten Seiten abgerufen haben.</target>
+            </trans-unit>
+            <trans-unit id="widget.topBotsLast30Days.title">
+                <source>Top AI Bots (Last 30 Days)</source>
+                <target>Top-KI-Bots (letzte 30 Tage)</target>
+            </trans-unit>
+            <trans-unit id="widget.topBotsLast30Days.description">
+                <source>Shows the bots that fetched the most pages in the last 30 days.</source>
+                <target>Zeigt die Bots, die in den letzten 30 Tagen die meisten Seiten abgerufen haben.</target>
+            </trans-unit>
+            <trans-unit id="widget.topPagesLast7Days.title">
+                <source>Top Pages for AI (Last 7 Days)</source>
+                <target>Top-Seiten für KI (letzte 7 Tage)</target>
+            </trans-unit>
+            <trans-unit id="widget.topPagesLast7Days.description">
+                <source>Shows the pages bots fetched most often in the last 7 days.</source>
+                <target>Zeigt die Seiten, die Bots in den letzten 7 Tagen am häufigsten abgerufen haben.</target>
+            </trans-unit>
+            <trans-unit id="widget.topPagesLast30Days.title">
+                <source>Top Pages for AI (Last 30 Days)</source>
+                <target>Top-Seiten für KI (letzte 30 Tage)</target>
+            </trans-unit>
+            <trans-unit id="widget.topPagesLast30Days.description">
+                <source>Shows the pages bots fetched most often in the last 30 days.</source>
+                <target>Zeigt die Seiten, die Bots in den letzten 30 Tagen am häufigsten abgerufen haben.</target>
+            </trans-unit>
+            <trans-unit id="widget.timelineLast7Days.title">
+                <source>AI Hits Timeline (Last 7 Days)</source>
+                <target>KI-Abrufe im Verlauf (letzte 7 Tage)</target>
+            </trans-unit>
+            <trans-unit id="widget.timelineLast7Days.description">
+                <source>Shows pages fetched by bots over the last 7 days.</source>
+                <target>Zeigt die von Bots abgerufenen Seiten im Verlauf der letzten 7 Tage.</target>
+            </trans-unit>
+            <trans-unit id="widget.timelineLast30Days.title">
+                <source>AI Hits Timeline (Last 30 Days)</source>
+                <target>KI-Abrufe im Verlauf (letzte 30 Tage)</target>
+            </trans-unit>
+            <trans-unit id="widget.timelineLast30Days.description">
+                <source>Shows pages fetched by bots over the last 30 days.</source>
+                <target>Zeigt die von Bots abgerufenen Seiten im Verlauf der letzten 30 Tage.</target>
+            </trans-unit>
+            <trans-unit id="widget.botTypeLast7Days.title">
+                <source>Bot Type Distribution (Last 7 Days)</source>
+                <target>Verteilung nach Bot-Typ (letzte 7 Tage)</target>
+            </trans-unit>
+            <trans-unit id="widget.botTypeLast7Days.description">
+                <source>Shows the share of AI agents, unidentified clients, search engines and other bots for the last 7 days.</source>
+                <target>Zeigt den Anteil von KI-Agenten, nicht identifizierten Clients, Suchmaschinen und anderen Bots in den letzten 7 Tagen.</target>
+            </trans-unit>
+            <trans-unit id="widget.botTypeLast30Days.title">
+                <source>Bot Type Distribution (Last 30 Days)</source>
+                <target>Verteilung nach Bot-Typ (letzte 30 Tage)</target>
+            </trans-unit>
+            <trans-unit id="widget.botTypeLast30Days.description">
+                <source>Shows the share of AI agents, unidentified clients, search engines and other bots for the last 30 days.</source>
+                <target>Zeigt den Anteil von KI-Agenten, nicht identifizierten Clients, Suchmaschinen und anderen Bots in den letzten 30 Tagen.</target>
+            </trans-unit>
+            <trans-unit id="widget.formatLast30Days.title">
+                <source>HTML vs. Markdown (Last 30 Days)</source>
+                <target>HTML oder Markdown (letzte 30 Tage)</target>
+            </trans-unit>
+            <trans-unit id="widget.formatLast30Days.description">
+                <source>Shows how many pages bots fetched as HTML and how many as Markdown over the last 30 days.</source>
+                <target>Zeigt, wie viele Seiten Bots in den letzten 30 Tagen als HTML und wie viele als Markdown abgerufen haben.</target>
+            </trans-unit>
+            <trans-unit id="widget.countryLast7Days.title">
+                <source>AI Request Countries (Last 7 Days)</source>
+                <target>Herkunftsländer der KI-Abrufe (letzte 7 Tage)</target>
+            </trans-unit>
+            <trans-unit id="widget.countryLast7Days.description">
+                <source>Shows where AI bot requests originate for the last 7 days. Requires view-tracker-cdn-country or view-tracker-geoip.</source>
+                <target>Zeigt, aus welchen Ländern KI-Bots in den letzten 7 Tagen zugegriffen haben. Benötigt view-tracker-cdn-country oder view-tracker-geoip.</target>
+            </trans-unit>
+            <trans-unit id="widget.countryLast30Days.title">
+                <source>AI Request Countries (Last 30 Days)</source>
+                <target>Herkunftsländer der KI-Abrufe (letzte 30 Tage)</target>
+            </trans-unit>
+            <trans-unit id="widget.countryLast30Days.description">
+                <source>Shows where AI bot requests originate for the last 30 days. Requires view-tracker-cdn-country or view-tracker-geoip.</source>
+                <target>Zeigt, aus welchen Ländern KI-Bots in den letzten 30 Tagen zugegriffen haben. Benötigt view-tracker-cdn-country oder view-tracker-geoip.</target>
+            </trans-unit>
+            <trans-unit id="widget.singlePage.title">
+                <source>Single Page AI Tracker</source>
+                <target>KI-Abrufe einzelner Seiten</target>
+            </trans-unit>
+            <trans-unit id="widget.singlePage.description">
+                <source>Track AI bot hits for specific pages with daily breakdown.</source>
+                <target>Zeigt die KI-Abrufe bestimmter Seiten Tag für Tag.</target>
+            </trans-unit>
+            <trans-unit id="widget.topBots.column.bot">
+                <source>Bot</source>
+                <target>Bot</target>
+            </trans-unit>
+            <trans-unit id="widget.topBots.column.type">
+                <source>Type</source>
+                <target>Typ</target>
+            </trans-unit>
+            <trans-unit id="widget.topBots.column.hits">
+                <source>Hits</source>
+                <target>Abrufe</target>
+            </trans-unit>
+            <trans-unit id="widget.topBots.column.trend">
+                <source>Trend</source>
+                <target>Trend</target>
+            </trans-unit>
+            <trans-unit id="widget.topPages.column.page">
+                <source>Page</source>
+                <target>Seite</target>
+            </trans-unit>
+            <trans-unit id="widget.topPages.column.hits">
+                <source>Hits</source>
+                <target>Abrufe</target>
+            </trans-unit>
+            <trans-unit id="widget.trend.new">
+                <source>New</source>
+                <target>Neu</target>
+            </trans-unit>
+            <trans-unit id="widget.noData">
+                <source>No AI bot activity recorded for this period.</source>
+                <target>In diesem Zeitraum gab es keine Abrufe durch KI-Bots.</target>
+            </trans-unit>
+            <trans-unit id="widget.footer.site">
+                <source>Site</source>
+                <target>Site</target>
+            </trans-unit>
+            <trans-unit id="widget.footer.allSites">
+                <source>All Sites</source>
+                <target>Alle Sites</target>
+            </trans-unit>
+            <trans-unit id="widget.footer.unidentified">
+                <source>Not identified: %s %% of the fetches come from clients that cannot be attributed to a known bot.</source>
+                <target>Nicht einzuordnen: %s %% der Abrufe stammen von Clients, die keinem bekannten Bot zugeordnet werden können.</target>
+            </trans-unit>
+            <trans-unit id="widget.footer.unidentifiedSpike">
+                <source>Up from %s %% in the previous period, possibly a new or disguised crawler.</source>
+                <target>Im Zeitraum davor waren es %s %%, möglicherweise ein neuer oder getarnter Crawler.</target>
+            </trans-unit>
+            <trans-unit id="widget.footer.cdnLowerBound">
+                <source>Lower bound: requests come through %s. Pages answered from its cache do not reach TYPO3 and are not counted. Let bot requests bypass the cache to count them.</source>
+                <target>Untergrenze: Die Abrufe laufen über %s. Seiten aus dessen Cache erreichen TYPO3 nicht und werden nicht gezählt. Damit alle gezählt werden, müssen Bot-Abrufe am Cache vorbei geleitet werden.</target>
+            </trans-unit>
+            <trans-unit id="widget.footer.fetchedNotUsed">
+                <source>Fetched does not mean used: a fetch shows that a bot read the page, not that the content appears in an answer.</source>
+                <target>Abgerufen heißt nicht verwendet: Ein Abruf zeigt, dass ein Bot die Seite gelesen hat, nicht, dass der Inhalt in einer Antwort vorkommt.</target>
+            </trans-unit>
+            <trans-unit id="widget.setting.siteRoot.label">
+                <source>Site</source>
+                <target>Site</target>
+            </trans-unit>
+            <trans-unit id="widget.setting.siteRoot.description">
+                <source>Select a site to filter the data, or show data from all sites.</source>
+                <target>Wähle eine Site, um die Daten zu filtern, oder zeige die Daten aller Sites.</target>
+            </trans-unit>
+            <trans-unit id="widget.setting.siteRoot.allSites">
+                <source>All sites</source>
+                <target>Alle Sites</target>
+            </trans-unit>
+            <trans-unit id="widget.singlePage.setting.pageIds.label">
+                <source>Page IDs</source>
+                <target>Seiten-IDs</target>
+            </trans-unit>
+            <trans-unit id="widget.singlePage.setting.pageIds.description">
+                <source>Enter page IDs to track, separated by comma (max. 3 pages for comparison).</source>
+                <target>Seiten-IDs, durch Komma getrennt (höchstens 3 Seiten zum Vergleich).</target>
+            </trans-unit>
+            <trans-unit id="widget.singlePage.noPage">
+                <source>No page configured</source>
+                <target>Keine Seite konfiguriert</target>
+            </trans-unit>
+            <trans-unit id="widget.singlePage.noPageDescription">
+                <source>Please configure a page ID in the widget settings.</source>
+                <target>Bitte trage in den Widget-Einstellungen eine Seiten-ID ein.</target>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

@@ -1,0 +1,30 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<div style="margin-top: 0.5rem;">
+    <f:if condition="{siteInfo}">
+        <f:then>
+            <div><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.site" />: {siteInfo.name} ({siteInfo.uid})</div>
+        </f:then>
+        <f:else if="{hasMultipleSites}">
+            <div><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.site" />: <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.allSites" /></div>
+        </f:else>
+    </f:if>
+    <f:if condition="{measurement}">
+        <f:if condition="{measurement.cdnLowerBound}">
+            <div class="text-warning" data-ai-bot-tracker-notice="cdn">
+                <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.cdnLowerBound" arguments="{0: measurement.cdn}" />
+            </div>
+        </f:if>
+        <f:if condition="{measurement.total} > 0">
+            <div data-ai-bot-tracker-notice="unidentified">
+                <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.unidentified" arguments="{0: measurement.unidentifiedPercent}" />
+                <f:if condition="{measurement.unidentifiedSpike}">
+                    <strong class="text-warning" data-ai-bot-tracker-notice="spike"><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.unidentifiedSpike" arguments="{0: measurement.previousUnidentifiedPercent}" /></strong>
+                </f:if>
+            </div>
+        </f:if>
+        <div class="text-body-secondary" data-ai-bot-tracker-notice="fetched">
+            <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.fetchedNotUsed" />
+        </div>
+    </f:if>
+</div>
+</html>

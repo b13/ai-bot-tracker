@@ -1,5 +1,7 @@
 #
-# Raw tracking table — one row per Markdown page delivery
+# Raw tracking table — one row per page delivered to a bot.
+# format is "html" or "markdown". The default covers rows written before
+# HTML deliveries were counted, which were all Markdown.
 #
 CREATE TABLE tx_ai_bot_tracker_count (
 	page int(11) DEFAULT 0 NOT NULL,
@@ -8,6 +10,7 @@ CREATE TABLE tx_ai_bot_tracker_count (
 	timestamp int(11) DEFAULT 0 NOT NULL,
 	language varchar(10) DEFAULT '' NOT NULL,
 	country varchar(10) DEFAULT '' NOT NULL,
+	format varchar(10) DEFAULT 'markdown' NOT NULL,
 
 	KEY page (page),
 	KEY page_time (page, timestamp),
@@ -58,7 +61,7 @@ CREATE TABLE tx_ai_bot_tracker_monthly (
 
 #
 # Hourly aggregated dimension stats (EAV-style)
-# Tracks bot_name, bot_type, country, language per hour
+# Tracks bot_name, bot_type, country, language, format per hour
 #
 CREATE TABLE tx_ai_bot_tracker_hourly_stats (
 	dimension varchar(20) DEFAULT '' NOT NULL,

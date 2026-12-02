@@ -7,3 +7,11 @@ settings:
     type: string
     default: ''
     label: 'Comma-separated BE user group UIDs that may see the AI-bot statistics widget in the Page module. Empty (default) means no group restriction — every non-admin sees it. Ignored when visibleForAdminsOnly is true. Admins always see the widget.'
+  ai_bot_tracker.html.enabled:
+    type: bool
+    default: true
+    label: 'Count HTML pages delivered to bots. Most AI agents fetch the regular HTML page rather than the Markdown version. Markdown deliveries of b13/ai-bots-love-markdown are always counted.'
+  ai_bot_tracker.html.botTypes:
+    type: string
+    default: 'ai_crawler,unknown'
+    label: 'Comma-separated bot types counted on HTML pages: ai_crawler, unknown (looks automated, not identified), search_engine, feed_reader, bot (other known bots such as SEO crawlers and uptime monitors). Search engines and other bots fetch HTML pages often and are off by default.'

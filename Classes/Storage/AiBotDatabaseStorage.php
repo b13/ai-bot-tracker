@@ -35,6 +35,7 @@ class AiBotDatabaseStorage
         string $botType,
         string $language = '',
         string $country = '',
+        string $format = 'markdown',
     ): void {
         $connection = $this->connectionPool->getConnectionForTable(self::TABLE_NAME);
         $connection->insert(
@@ -46,6 +47,7 @@ class AiBotDatabaseStorage
                 'timestamp' => time(),
                 'language' => $language,
                 'country' => $country,
+                'format' => $format,
             ],
             [
                 'page' => ParameterType::INTEGER,
@@ -54,6 +56,7 @@ class AiBotDatabaseStorage
                 'timestamp' => ParameterType::INTEGER,
                 'language' => ParameterType::STRING,
                 'country' => ParameterType::STRING,
+                'format' => ParameterType::STRING,
             ]
         );
     }

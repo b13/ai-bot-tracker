@@ -6,6 +6,13 @@ services:
 
   B13\AiBotTracker\EventListener\:
     resource: ../Classes/EventListener/*
+    # Listens to an event of the optional b13/ai-bots-love-markdown and is
+    # registered in Services.php only when that extension is installed.
+    exclude: ../Classes/EventListener/AiBotTrackingListener.php
+
+  B13\AiBotTracker\Middleware\:
+    resource: ../Classes/Middleware/*
+    public: true
 
   B13\AiBotTracker\Service\:
     resource: ../Classes/Service/*

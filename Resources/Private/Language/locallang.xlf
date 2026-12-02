@@ -7,49 +7,55 @@
                 <source>Top AI Bots (Last 7 Days)</source>
             </trans-unit>
             <trans-unit id="widget.topBotsLast7Days.description">
-                <source>Shows the most active AI bots consuming Markdown pages in the last 7 days.</source>
+                <source>Shows the bots that fetched the most pages in the last 7 days.</source>
             </trans-unit>
             <trans-unit id="widget.topBotsLast30Days.title">
                 <source>Top AI Bots (Last 30 Days)</source>
             </trans-unit>
             <trans-unit id="widget.topBotsLast30Days.description">
-                <source>Shows the most active AI bots consuming Markdown pages in the last 30 days.</source>
+                <source>Shows the bots that fetched the most pages in the last 30 days.</source>
             </trans-unit>
             <trans-unit id="widget.topPagesLast7Days.title">
                 <source>Top Pages for AI (Last 7 Days)</source>
             </trans-unit>
             <trans-unit id="widget.topPagesLast7Days.description">
-                <source>Shows the most consumed pages as Markdown in the last 7 days.</source>
+                <source>Shows the pages bots fetched most often in the last 7 days.</source>
             </trans-unit>
             <trans-unit id="widget.topPagesLast30Days.title">
                 <source>Top Pages for AI (Last 30 Days)</source>
             </trans-unit>
             <trans-unit id="widget.topPagesLast30Days.description">
-                <source>Shows the most consumed pages as Markdown in the last 30 days.</source>
+                <source>Shows the pages bots fetched most often in the last 30 days.</source>
             </trans-unit>
             <trans-unit id="widget.timelineLast7Days.title">
                 <source>AI Hits Timeline (Last 7 Days)</source>
             </trans-unit>
             <trans-unit id="widget.timelineLast7Days.description">
-                <source>Shows Markdown page deliveries over the last 7 days.</source>
+                <source>Shows pages fetched by bots over the last 7 days.</source>
             </trans-unit>
             <trans-unit id="widget.timelineLast30Days.title">
                 <source>AI Hits Timeline (Last 30 Days)</source>
             </trans-unit>
             <trans-unit id="widget.timelineLast30Days.description">
-                <source>Shows Markdown page deliveries over the last 30 days.</source>
+                <source>Shows pages fetched by bots over the last 30 days.</source>
             </trans-unit>
             <trans-unit id="widget.botTypeLast7Days.title">
                 <source>Bot Type Distribution (Last 7 Days)</source>
             </trans-unit>
             <trans-unit id="widget.botTypeLast7Days.description">
-                <source>Shows the distribution of AI crawler vs search engine vs human vs other for the last 7 days.</source>
+                <source>Shows the share of AI agents, unidentified clients, search engines and other bots for the last 7 days.</source>
             </trans-unit>
             <trans-unit id="widget.botTypeLast30Days.title">
                 <source>Bot Type Distribution (Last 30 Days)</source>
             </trans-unit>
             <trans-unit id="widget.botTypeLast30Days.description">
-                <source>Shows the distribution of AI crawler vs search engine vs human vs other for the last 30 days.</source>
+                <source>Shows the share of AI agents, unidentified clients, search engines and other bots for the last 30 days.</source>
+            </trans-unit>
+            <trans-unit id="widget.formatLast30Days.title">
+                <source>HTML vs. Markdown (Last 30 Days)</source>
+            </trans-unit>
+            <trans-unit id="widget.formatLast30Days.description">
+                <source>Shows how many pages bots fetched as HTML and how many as Markdown over the last 30 days.</source>
             </trans-unit>
             <trans-unit id="widget.countryLast7Days.title">
                 <source>AI Request Countries (Last 7 Days)</source>

@@ -17,12 +17,34 @@
 	},
 	"extra": {
 		"typo3/cms": {
-			"extension-key": "ai_bot_tracker"
+			"extension-key": "ai_bot_tracker",
+			"web-dir": ".Build/public"
 		}
 	},
 	"autoload": {
 		"psr-4": {
 			"B13\\AiBotTracker\\": "Classes/"
 		}
+	},
+	"require-dev": {
+		"typo3/testing-framework": "^9.1",
+		"phpunit/phpunit": "^11.3"
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"B13\\AiBotTracker\\Tests\\": "Tests/"
+		}
+	},
+	"config": {
+		"vendor-dir": ".Build/vendor",
+		"bin-dir": ".Build/bin",
+		"allow-plugins": {
+			"typo3/class-alias-loader": true,
+			"typo3/cms-composer-installers": true
+		}
+	},
+	"scripts": {
+		"test:unit": "phpunit -c Build/phpunit/UnitTests.xml",
+		"test:functional": "phpunit -c Build/phpunit/FunctionalTests.xml"
 	}
 }

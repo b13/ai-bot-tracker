@@ -3,7 +3,7 @@
 /** @var string $_EXTKEY */
 $EM_CONF[$_EXTKEY] = [
     'title' => 'AI Bot Tracker',
-    'description' => 'Track AI bot consumption of Markdown pages — timelines, bot identification, countries',
+    'description' => 'Count how often AI agents and other bots fetch your TYPO3 pages, as HTML or Markdown',
     'category' => 'misc',
     'author' => 'b13 GmbH',
     'author_email' => 'typo3@b13.com',

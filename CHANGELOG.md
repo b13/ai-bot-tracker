@@ -1,0 +1,53 @@
+# Changelog
+
+All notable changes to `b13/ai-bot-tracker` are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+**Upgrade notes.** Check these points when you update to this release:
+
+- **Run the database schema update** (`typo3 extension:setup` or the Install
+  Tool's "Analyze Database Structure"). The raw table gets the columns
+  `format` and `cdn`. Existing rows are marked as Markdown.
+- **Decide which bots to count on HTML pages.** HTML counting is on by
+  default for AI agents and unidentified automated clients. Search engines and
+  other bots are off. See "Site settings" in the README.
+
+### Added
+
+- **HTML pages fetched by AI agents are counted.** Most AI agents fetch the
+  regular HTML page, not a Markdown version. A frontend middleware now counts
+  these requests too, also when the page comes from the TYPO3 page cache.
+  Each row records whether HTML or Markdown was delivered.
+- **Unidentified automated clients are counted.** Requests that look
+  automated but match no known bot are stored with the bot type `unknown`.
+- **HTML vs. Markdown widget.** A doughnut chart shows how many pages bots
+  fetched in each format over the last 30 days (TYPO3 v14).
+- **Widgets show what the numbers do not cover.** Each widget footer shows
+  the share of fetches that cannot be attributed to a known bot, marks a sharp
+  rise of that share against the previous period, and notes that a fetch does
+  not mean the content was used in an answer.
+- **CDN detection.** When requests come through Cloudflare, CloudFront,
+  Fastly, Akamai, or Varnish, the widgets mark the numbers as a lower bound,
+  because pages answered from the cache are not counted. Set
+  `ai_bot_tracker.cdn.bypassConfigured` once bot requests bypass the cache.
+- **German labels** for all widgets.
+
+### Changed
+
+- **`b13/ai-bots-love-markdown` is optional.** Without it, the extension
+  counts HTML pages only. With it, Markdown deliveries are counted as before.
+- **Known AI agents are matched first.** A list of AI agent tokens (ChatGPT,
+  Claude, Perplexity, Gemini, Mistral, Meta, Amazon, and others) is checked
+  before `matomo/device-detector`, and plain browser user agents skip the
+  detector entirely.
+
+## [1.0.0] — 2026-06-17
+
+First release. Counts Markdown deliveries of `b13/ai-bots-love-markdown` by
+bot, bot type, page, language, and country, rolls the data up into hourly,
+daily, and monthly tables, and shows it in dashboard widgets for TYPO3 v13
+and v14.

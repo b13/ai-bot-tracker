@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-04
+
 **Upgrade notes.** Check these points when you update to this release:
 
 - **Run the database schema update** (`typo3 extension:setup` or the Install
@@ -58,3 +60,7 @@ First release. Counts Markdown deliveries of `b13/ai-bots-love-markdown` by
 bot, bot type, page, language, and country, rolls the data up into hourly,
 daily, and monthly tables, and shows it in dashboard widgets for TYPO3 v13
 and v14.
+
+[Unreleased]: https://github.com/b13/ai-bot-tracker/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/b13/ai-bot-tracker/compare/1.0.0...1.1.0
+[1.0.0]: https://github.com/b13/ai-bot-tracker/releases/tag/1.0.0

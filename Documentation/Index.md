@@ -8,6 +8,8 @@ read, and how this changes over time.
 Counting happens on the server. AI agents do not run JavaScript, so a tracking
 pixel never sees them.
 
+![The AI Bot Analytics dashboard: top bots, a timeline of fetches per day, top pages, and the shares of bot types, formats, and countries](Images/dashboard-ai-bot-analytics.png)
+
 ## Compatibility
 
 TYPO3 v13.4 LTS and v14, PHP 8.2+. Some widgets need TYPO3 v14; see

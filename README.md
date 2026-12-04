@@ -14,6 +14,8 @@ The widgets also say what the numbers do not cover: fetches by clients that
 cannot be identified, fetches answered from a CDN cache, and the difference
 between a page that was fetched and one that was used in an answer.
 
+![The AI Bot Analytics dashboard in the TYPO3 backend](Documentation/Images/dashboard-ai-bot-analytics.png)
+
 ## Compatibility
 
 TYPO3 v13.4 LTS and v14, PHP 8.2+. Some widgets need TYPO3 v14. The

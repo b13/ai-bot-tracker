@@ -66,7 +66,7 @@ final class PageModuleStatisticsListener
             return;
         }
 
-        $topBots = $this->getTopBots($pageIds, 5);
+        $topBots = $this->getTopBots($pageIds, 5, 7);
         $last7Days = $this->getDailyHits($pageIds, 7);
 
         $view = $this->viewFactory->create(new ViewFactoryData());
@@ -145,9 +145,12 @@ final class PageModuleStatisticsListener
     }
 
     /**
+     * The bot breakdown exists per page in the raw table only, so it is
+     * limited to the same period as the daily table next to it.
+     *
      * @return array<array{bot_name: string, bot_type: string, hits: int}>
      */
-    private function getTopBots(array $pageIds, int $limit): array
+    private function getTopBots(array $pageIds, int $limit, int $days): array
     {
         if ($pageIds === []) {
             return [];
@@ -156,19 +159,21 @@ final class PageModuleStatisticsListener
         $connection = $this->connectionPool->getConnectionForTable(AiBotDatabaseStorage::TABLE_NAME);
         $placeholders = implode(',', array_fill(0, count($pageIds), '?'));
 
-        // Query raw table for bot breakdown (aggregated tables don't have bot_name per page)
         $sql = 'SELECT bot_name, bot_type, COUNT(*) AS hits'
             . ' FROM ' . AiBotDatabaseStorage::TABLE_NAME
-            . ' WHERE page IN (' . $placeholders . ')'
+            . ' WHERE page IN (' . $placeholders . ') AND timestamp >= ?'
             . ' GROUP BY bot_name, bot_type'
             . ' ORDER BY hits DESC'
             . ' LIMIT ' . $limit;
 
-        return $connection->executeQuery($sql, $pageIds)->fetchAllAssociative();
+        return $connection->executeQuery($sql, [...$pageIds, $this->periodStart($days)->getTimestamp()])->fetchAllAssociative();
     }
 
     /**
-     * @return array<array{date: string, hits: int}>
+     * Reads the raw table and the hourly table, so the days stay complete
+     * when the aggregation has already moved rows out of the raw table.
+     *
+     * @return array<array{date: int, hits: int}>
      */
     private function getDailyHits(array $pageIds, int $days): array
     {
@@ -178,35 +183,50 @@ final class PageModuleStatisticsListener
 
         $connection = $this->connectionPool->getConnectionForTable(AiBotDatabaseStorage::TABLE_NAME);
         $placeholders = implode(',', array_fill(0, count($pageIds), '?'));
-        $startTs = strtotime("-{$days} days midnight");
+        $start = $this->periodStart($days);
+        $params = [...$pageIds, $start->getTimestamp()];
 
         // Grouped by day in PHP: database date functions differ between
         // platforms and would use the database time zone, not PHP's.
-        $sql = 'SELECT timestamp FROM ' . AiBotDatabaseStorage::TABLE_NAME
-            . ' WHERE page IN (' . $placeholders . ') AND timestamp >= ?';
+        $rows = [
+            ...$connection->executeQuery(
+                'SELECT timestamp AS time, 1 AS hits FROM ' . AiBotDatabaseStorage::TABLE_NAME
+                . ' WHERE page IN (' . $placeholders . ') AND timestamp >= ?',
+                $params
+            )->fetchAllAssociative(),
+            ...$connection->executeQuery(
+                'SELECT hour AS time, hits FROM ' . AiBotDatabaseStorage::TABLE_HOURLY
+                . ' WHERE page IN (' . $placeholders . ') AND hour >= ?',
+                $params
+            )->fetchAllAssociative(),
+        ];
 
-        $params = [...$pageIds, $startTs];
-        $timestamps = $connection->executeQuery($sql, $params)->fetchFirstColumn();
+        $timeZone = $start->getTimezone();
+        $hitsByDate = [];
+        foreach ($rows as $row) {
+            $date = (new \DateTimeImmutable('@' . (int)$row['time']))->setTimezone($timeZone)->format('Y-m-d');
+            $hitsByDate[$date] = ($hitsByDate[$date] ?? 0) + (int)$row['hits'];
+        }
 
         // Fill in missing days with zero (including today)
         $result = [];
-        $tz = new \DateTimeZone(date_default_timezone_get());
-        $current = (new \DateTimeImmutable("-{$days} days midnight", $tz));
-        $end = new \DateTimeImmutable('today', $tz);
-        $hitsByDate = [];
-        foreach ($timestamps as $timestamp) {
-            $date = (new \DateTimeImmutable('@' . (int)$timestamp))->setTimezone($tz)->format('Y-m-d');
-            $hitsByDate[$date] = ($hitsByDate[$date] ?? 0) + 1;
-        }
-        while ($current <= $end) {
-            $dateStr = $current->format('Y-m-d');
+        $end = new \DateTimeImmutable('today', $timeZone);
+        for ($current = $start; $current <= $end; $current = $current->modify('+1 day')) {
             $result[] = [
-                'date' => $current->format('M j'),
-                'hits' => $hitsByDate[$dateStr] ?? 0,
+                'date' => $current->getTimestamp(),
+                'hits' => $hitsByDate[$current->format('Y-m-d')] ?? 0,
             ];
-            $current = $current->modify('+1 day');
         }
 
         return $result;
+    }
+
+    /**
+     * Midnight of the first day of a period of $days days that ends today.
+     */
+    private function periodStart(int $days): \DateTimeImmutable
+    {
+        $daysBack = max(0, $days - 1);
+        return new \DateTimeImmutable("-{$daysBack} days midnight", new \DateTimeZone(date_default_timezone_get()));
     }
 }

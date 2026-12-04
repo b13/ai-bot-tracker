@@ -2,50 +2,55 @@
 	xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
 	data-namespace-typo3-fluid="true"
 >
+<f:variable name="ll" value="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:pageModule." />
 
 <div class="ai-bot-tracker-stats pb-3" data-extension="ai_bot_tracker">
 	<div class="d-flex align-items-center gap-3 mb-2">
-		<strong>AI Bot Stats</strong>
-		<span class="badge text-bg-info">{totalHits} total hits</span>
+		<strong><f:translate key="{ll}title" /></strong>
+		<span class="badge text-bg-info" data-ai-bot-tracker-total="{totalHits}"><f:translate key="{ll}total" arguments="{0: totalHits}" /></span>
 	</div>
 
 	<div class="row">
-		<f:if condition="{topBots}">
-			<div class="col-md-6">
-				<table class="table table-sm table-striped mb-0">
-					<thead>
+		<div class="col-md-6">
+			<table class="table table-sm table-striped mb-0">
+				<thead>
+					<tr>
+						<th><f:translate key="{ll}column.bot" /></th>
+						<th><f:translate key="{ll}column.type" /></th>
+						<th class="text-end"><f:translate key="{ll}column.fetches" /></th>
+					</tr>
+				</thead>
+				<tbody>
+					<f:for each="{topBots}" as="bot">
 						<tr>
-							<th>Bot</th>
-							<th>Type</th>
-							<th class="text-end">Hits</th>
+							<td>{bot.bot_name}</td>
+							<td><span class="badge text-bg-secondary text-white">{bot.bot_type}</span></td>
+							<td class="text-end">{bot.hits}</td>
 						</tr>
-					</thead>
-					<tbody>
-						<f:for each="{topBots}" as="bot">
-							<tr>
-								<td>{bot.bot_name}</td>
-								<td><span class="badge text-bg-secondary text-white">{bot.bot_type}</span></td>
-								<td class="text-end">{bot.hits}</td>
-							</tr>
-						</f:for>
-					</tbody>
-				</table>
-			</div>
-		</f:if>
+					</f:for>
+					<f:if condition="!{topBots}">
+						<tr>
+							<td colspan="3" class="text-body-secondary"><f:translate key="{ll}noFetchesInPeriod" /></td>
+						</tr>
+					</f:if>
+				</tbody>
+			</table>
+			<p class="small text-body-secondary mt-1 mb-0"><f:translate key="{ll}topBots.period" /></p>
+		</div>
 
 		<f:if condition="{last7Days}">
 			<div class="col-md-6">
 				<table class="table table-sm mb-0">
 					<thead>
 						<tr>
-							<th>Last 7 days</th>
-							<th class="text-end">Hits</th>
+							<th><f:translate key="{ll}column.last7Days" /></th>
+							<th class="text-end"><f:translate key="{ll}column.fetches" /></th>
 						</tr>
 					</thead>
 					<tbody>
 						<f:for each="{last7Days}" as="day">
 							<tr>
-								<td>{day.date}</td>
+								<td><f:format.date pattern="{f:translate(key: '{ll}dateFormat')}">{day.date}</f:format.date></td>
 								<td class="text-end">{day.hits}</td>
 							</tr>
 						</f:for>

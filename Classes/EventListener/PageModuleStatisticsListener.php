@@ -33,6 +33,8 @@ use TYPO3\CMS\Fluid\View\TemplatePaths;
 )]
 final class PageModuleStatisticsListener
 {
+    private const BAR_HEIGHT = 24;
+
     public function __construct(
         private readonly AggregatingAiBotStorage $storage,
         private readonly ConnectionPool $connectionPool,
@@ -78,8 +80,10 @@ final class PageModuleStatisticsListener
         $view->getRenderingContext()->setTemplatePaths($templatePaths);
         $view->assignMultiple([
             'totalHits' => $totalHits,
+            'periodHits' => array_sum(array_column($last7Days, 'hits')),
             'topBots' => $topBots,
-            'last7Days' => $last7Days,
+            'last7Days' => $this->addBarHeights($last7Days, self::BAR_HEIGHT),
+            'barHeight' => self::BAR_HEIGHT,
         ]);
 
         $event->addHeaderContent($view->render('Header'));
@@ -219,6 +223,20 @@ final class PageModuleStatisticsListener
         }
 
         return $result;
+    }
+
+    /**
+     * @param array<array{date: int, hits: int}> $days
+     * @return array<array{date: int, hits: int, height: int, x: int, y: int}>
+     */
+    private function addBarHeights(array $days, int $maxHeight): array
+    {
+        $max = max([1, ...array_column($days, 'hits')]);
+        foreach ($days as $index => $day) {
+            $height = $day['hits'] > 0 ? max(2, (int)round($day['hits'] / $max * $maxHeight)) : 1;
+            $days[$index] += ['height' => $height, 'y' => $maxHeight - $height, 'x' => $index * 14];
+        }
+        return $days;
     }
 
     /**

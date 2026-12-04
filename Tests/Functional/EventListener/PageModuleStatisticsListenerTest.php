@@ -72,6 +72,16 @@ final class PageModuleStatisticsListenerTest extends FunctionalTestCase
         self::assertSame([2, 1], array_map('intval', array_column($bots, 'hits')));
     }
 
+    #[Test]
+    public function barsAreScaledToTheBusiestDay(): void
+    {
+        $days = $this->invoke('addBarHeights', [['date' => 0, 'hits' => 0], ['date' => 1, 'hits' => 1], ['date' => 2, 'hits' => 20], ['date' => 3, 'hits' => 10]], 24);
+
+        self::assertSame([1, 2, 24, 12], array_column($days, 'height'));
+        self::assertSame([23, 22, 0, 12], array_column($days, 'y'));
+        self::assertSame([0, 14, 28, 42], array_column($days, 'x'));
+    }
+
     private function invoke(string $method, mixed ...$arguments): mixed
     {
         $listener = $this->get(PageModuleStatisticsListener::class);

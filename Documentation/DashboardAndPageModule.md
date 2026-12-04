@@ -51,13 +51,15 @@ what to do about them is in [What the Numbers Mean](WhatTheNumbersMean.md).
 
 ## Page Module Statistics
 
-The Page module shows a short statistics block above the content of a page:
-the number of fetches since tracking started, the five most active bots of the
-last seven days with their type, and the fetches per day for the last seven
-days. Translations of the page are counted together with it. Pages without any
-fetch show no block. The block follows the language of the backend user.
+The Page module shows a two-line statistics block above the content of a page:
+the number of fetches since tracking started, a small bar chart of the fetches
+per day in the last seven days with their sum, and the five most active bots of
+those seven days. Hover over a bar for the date and the number of fetches, or
+over a bot for its type. Translations of the page are counted together with it.
+Pages without any fetch show no block. The block follows the language of the
+backend user.
 
-![The statistics block in the Page module: total fetches, the five most active bots with their type, and fetches per day for the last seven days](Images/page-module-statistics.png)
+![The statistics block in the Page module: total fetches, a bar chart of the last seven days with their sum, and the five most active bots of those days](Images/page-module-statistics.png)
 
 The total and the days include fetches the
 [aggregation](Configuration.md#the-aggregation-command) has already moved out

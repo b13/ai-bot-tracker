@@ -5,24 +5,49 @@
 	"license": "GPL-2.0-or-later",
 	"require": {
 		"php": "^8.2",
-		"typo3/cms-core": "^13 || ^14",
-		"typo3/cms-dashboard": "^13 || ^14",
-		"b13/ai-bots-love-markdown": "^0.2 || ^0.5 || ^0.6",
+		"typo3/cms-backend": "^13.4 || ^14",
+		"typo3/cms-core": "^13.4 || ^14",
+		"typo3/cms-dashboard": "^13.4 || ^14",
+		"typo3/cms-frontend": "^13.4 || ^14",
 		"b13/view-tracker": "^1.0",
 		"matomo/device-detector": "^6.0 || ^7.0"
 	},
 	"suggest": {
+		"b13/ai-bots-love-markdown": "Serves pages as Markdown to AI agents; Markdown deliveries are counted with their own format",
 		"b13/view-tracker-cdn-country": "Adds country detection via CDN headers (Cloudflare, Fastly, CloudFront)",
 		"b13/view-tracker-geoip": "Adds country detection via GeoIP database"
 	},
 	"extra": {
 		"typo3/cms": {
-			"extension-key": "ai_bot_tracker"
+			"extension-key": "ai_bot_tracker",
+			"web-dir": ".Build/public"
 		}
 	},
 	"autoload": {
 		"psr-4": {
 			"B13\\AiBotTracker\\": "Classes/"
 		}
+	},
+	"require-dev": {
+		"b13/ai-bots-love-markdown": "^0.6",
+		"typo3/testing-framework": "^9.1",
+		"phpunit/phpunit": "^11.3"
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"B13\\AiBotTracker\\Tests\\": "Tests/"
+		}
+	},
+	"config": {
+		"vendor-dir": ".Build/vendor",
+		"bin-dir": ".Build/bin",
+		"allow-plugins": {
+			"typo3/class-alias-loader": true,
+			"typo3/cms-composer-installers": true
+		}
+	},
+	"scripts": {
+		"test:unit": "phpunit -c Build/phpunit/UnitTests.xml",
+		"test:functional": "phpunit -c Build/phpunit/FunctionalTests.xml"
 	}
 }

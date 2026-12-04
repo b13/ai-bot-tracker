@@ -14,65 +14,43 @@ namespace B13\AiBotTracker\EventListener;
 
 use B13\AiBotsLoveMarkdown\Event\AfterMarkdownConversionEvent;
 use B13\AiBotsLoveMarkdown\MarkdownPageType;
+use B13\AiBotTracker\Service\AiBotRecorder;
 use B13\AiBotTracker\Service\BotIdentifier;
-use B13\AiBotTracker\Storage\AiBotDatabaseStorage;
-use B13\ViewTracker\DTO\TrackingData;
-use B13\ViewTracker\Event\EnrichTrackingDataEvent;
-use Psr\EventDispatcher\EventDispatcherInterface;
-use TYPO3\CMS\Core\Attribute\AsEventListener;
+use TYPO3\CMS\Core\Routing\PageArguments;
 
-#[AsEventListener]
+/**
+ * Counts every Markdown delivery of b13/ai-bots-love-markdown, whoever asks
+ * for it. A Markdown request from a client that presents itself as a
+ * browser is counted as "human" on purpose: such contradictions are part of
+ * what the numbers are meant to show.
+ *
+ * Registered in Configuration/Services.php, only when the Markdown
+ * extension is installed.
+ */
 final class AiBotTrackingListener
 {
     public function __construct(
-        private readonly AiBotDatabaseStorage $storage,
+        private readonly AiBotRecorder $recorder,
         private readonly BotIdentifier $botIdentifier,
-        private readonly EventDispatcherInterface $eventDispatcher,
     ) {}
 
     public function __invoke(AfterMarkdownConversionEvent $event): void
     {
         $request = $event->request;
-        $pageInformation = $event->pageInformation;
-        $pageId = $pageInformation?->getPageRecord()['uid'] ?? 0;
-
+        $pageId = (int)($event->pageInformation?->getPageRecord()['uid'] ?? 0);
         if ($pageId === 0) {
             return;
         }
 
-        // Identify the bot from User-Agent
-        $userAgent = $request->getHeaderLine('User-Agent');
-        $botInfo = $this->botIdentifier->identify($userAgent);
+        $routing = $request->getAttribute('routing');
+        $pageType = $routing instanceof PageArguments ? (int)$routing->getPageType() : MarkdownPageType::TYPE_NUM;
 
-        // Create TrackingData for enrichment (country via CDN/GeoIP)
-        $trackingData = new TrackingData($pageId, MarkdownPageType::TYPE_NUM);
-        $trackingData->language = $this->parseLanguage(
-            $request->getHeaderLine('Accept-Language')
+        $this->recorder->record(
+            $request,
+            $pageId,
+            $pageType,
+            $this->botIdentifier->identify($request->getHeaderLine('User-Agent')),
+            AiBotRecorder::FORMAT_MARKDOWN,
         );
-
-        // Dispatch enrichment event — CDN/GeoIP listeners fill country
-        $this->eventDispatcher->dispatch(
-            new EnrichTrackingDataEvent($trackingData, $request)
-        );
-        // We intentionally ignore skipTracking — tracking AI bots IS our purpose
-
-        // Write tracking row
-        $this->storage->addView(
-            pageId: $pageId,
-            botName: $botInfo['name'],
-            botType: $botInfo['type'],
-            language: $trackingData->language,
-            country: $trackingData->country,
-        );
-    }
-
-    private function parseLanguage(string $header): string
-    {
-        if ($header === '') {
-            return '';
-        }
-        $parts = explode(',', $header);
-        $primary = trim(explode(';', $parts[0])[0]);
-        return strtolower(substr($primary, 0, 2));
     }
 }

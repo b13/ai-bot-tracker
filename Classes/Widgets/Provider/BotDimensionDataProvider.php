@@ -19,7 +19,7 @@ use TYPO3\CMS\Dashboard\WidgetApi;
 
 class BotDimensionDataProvider
 {
-    private const ALLOWED_DIMENSIONS = ['bot_name', 'bot_type', 'country', 'language'];
+    private const ALLOWED_DIMENSIONS = ['bot_name', 'bot_type', 'country', 'language', 'format'];
 
     /** @var array<int, list<int>> */
     private array $pageIdCache = [];

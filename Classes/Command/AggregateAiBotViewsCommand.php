@@ -34,7 +34,7 @@ class AggregateAiBotViewsCommand extends Command
     private const DEFAULT_HOURLY_RETENTION_DAYS = 32;
     private const DEFAULT_DAILY_RETENTION_DAYS = 400;
 
-    private const DIMENSIONS = ['bot_name', 'bot_type', 'country', 'language'];
+    private const DIMENSIONS = ['bot_name', 'bot_type', 'country', 'language', 'format'];
 
     /** @var array<int, int> page UID => site root UID, built lazily */
     private array $pageToSiteRootMap = [];

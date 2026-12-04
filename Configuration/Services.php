@@ -10,6 +10,8 @@ declare(strict_types=1);
  * of the License, or any later version.
  */
 
+use B13\AiBotsLoveMarkdown\Event\AfterMarkdownConversionEvent;
+use B13\AiBotTracker\EventListener\AiBotTrackingListener;
 use B13\AiBotTracker\Service\SiteRootRepository;
 use B13\AiBotTracker\Widgets\AiBotTimelineWidget;
 use B13\AiBotTracker\Widgets\BotTypeDistributionWidget;
@@ -35,6 +37,18 @@ use TYPO3\CMS\Dashboard\Widgets\WidgetRendererInterface;
 
 return function (ContainerConfigurator $configurator, ContainerBuilder $containerBuilder) {
     $services = $configurator->services();
+
+    // Markdown deliveries are counted only when b13/ai-bots-love-markdown
+    // is installed. Without it, the listener would point at an event class
+    // that does not exist.
+    if (class_exists(AfterMarkdownConversionEvent::class)) {
+        $services->set(AiBotTrackingListener::class)
+            ->autowire()
+            ->tag('event.listener', [
+                'identifier' => 'b13-ai-bot-tracker/markdown-delivery',
+                'event' => AfterMarkdownConversionEvent::class,
+            ]);
+    }
 
     $widgetRegistryAvailable = $containerBuilder->hasDefinition(WidgetRegistry::class)
         || $containerBuilder->hasAlias(WidgetRegistry::class);
@@ -135,6 +149,16 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             'classV13'     => null,
             'dataProvider' => BotDimensionDataProvider::class,
             'options'      => ['days' => 30, 'dimension' => 'bot_type'],
+            'icon'         => 'content-widget-chart-pie',
+            'height'       => 'medium',
+            'width'        => 'medium',
+        ],
+        [
+            'identifier'   => 'formatLast30Days',
+            'classV14'     => BotTypeDistributionWidget::class,
+            'classV13'     => null,
+            'dataProvider' => BotDimensionDataProvider::class,
+            'options'      => ['days' => 30, 'dimension' => 'format'],
             'icon'         => 'content-widget-chart-pie',
             'height'       => 'medium',
             'width'        => 'medium',

@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace B13\AiBotTracker\Widgets;
 
 use B13\AiBotTracker\Storage\AiBotDatabaseStorage;
+use B13\AiBotTracker\Widgets\Provider\MeasurementNoticeProvider;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\ParameterType;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
@@ -40,20 +41,19 @@ class SinglePageAiBotWidget implements WidgetRendererInterface, EventDataInterfa
     private const MAX_PAGES = 3;
 
     private ?WidgetContext $context = null;
-    private Locale $locale;
+    private ?Locale $locale = null;
+    private ?MeasurementNoticeProvider $measurementNoticeProvider = null;
 
     public function __construct(
         private readonly WidgetConfigurationInterface $configuration,
         private readonly BackendViewFactory $backendViewFactory,
         private readonly ConnectionPool $connectionPool,
         private readonly array $options = [],
-    ) {
-        $user = $GLOBALS['BE_USER'];
-        if ($user->user['lang'] ?? false) {
-            $this->locale = GeneralUtility::makeInstance(Locales::class)->createLocale($user->user['lang']);
-        } else {
-            $this->locale = new Locale();
-        }
+    ) {}
+
+    public function setMeasurementNoticeProvider(MeasurementNoticeProvider $measurementNoticeProvider): void
+    {
+        $this->measurementNoticeProvider = $measurementNoticeProvider;
     }
 
     public function getSettingsDefinitions(): array
@@ -83,6 +83,10 @@ class SinglePageAiBotWidget implements WidgetRendererInterface, EventDataInterfa
             'days' => $days,
             'options' => $this->options,
             'configuration' => $this->configuration,
+            // The pages can belong to any site, so the notes cover all sites.
+            'siteInfo' => null,
+            'hasMultipleSites' => false,
+            'measurement' => $pagesInfo !== [] ? $this->measurementNoticeProvider?->getNotices($days, null) : null,
         ]);
 
         return new WidgetResult(
@@ -150,11 +154,11 @@ class SinglePageAiBotWidget implements WidgetRendererInterface, EventDataInterfa
 
         foreach ($period as $periodDate) {
             if ($days <= 7) {
-                $labels[] = $dateFormatter->format($periodDate, 'E', $this->locale);
+                $labels[] = $dateFormatter->format($periodDate, 'E', $this->getLocale());
             } elseif ($days <= 31) {
-                $labels[] = $dateFormatter->format($periodDate, 'd', $this->locale);
+                $labels[] = $dateFormatter->format($periodDate, 'd', $this->getLocale());
             } else {
-                $labels[] = $dateFormatter->format($periodDate, 'd M', $this->locale);
+                $labels[] = $dateFormatter->format($periodDate, 'd M', $this->getLocale());
             }
         }
 
@@ -325,5 +329,19 @@ class SinglePageAiBotWidget implements WidgetRendererInterface, EventDataInterfa
             JavaScriptModuleInstruction::create('@typo3/dashboard/contrib/chartjs.js'),
             JavaScriptModuleInstruction::create('@typo3/dashboard/chart-initializer.js'),
         ];
+    }
+
+    /**
+     * The locale of the logged-in backend user, resolved on first use.
+     */
+    private function getLocale(): Locale
+    {
+        if ($this->locale === null) {
+            $language = $GLOBALS['BE_USER']->user['lang'] ?? '';
+            $this->locale = is_string($language) && $language !== ''
+                ? GeneralUtility::makeInstance(Locales::class)->createLocale($language)
+                : new Locale();
+        }
+        return $this->locale;
     }
 }

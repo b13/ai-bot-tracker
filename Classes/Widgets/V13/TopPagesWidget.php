@@ -37,7 +37,7 @@ class TopPagesWidget extends AbstractV13AiBotWidget
         $days = (int)($this->options['days'] ?? 30);
         $limit = (int)($this->options['limit'] ?? 10);
         $rootPageId = $this->rootPageIdFromOptions();
-        $siteContext = $this->resolveSiteContext($rootPageId);
+        $siteContext = $this->resolveFooterContext($rootPageId);
 
         $view = $this->backendViewFactory->create($this->request, ['typo3/cms-dashboard', 'b13/ai-bot-tracker']);
         $view->assignMultiple([

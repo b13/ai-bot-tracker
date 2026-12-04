@@ -36,6 +36,7 @@ class AiBotDatabaseStorage
         string $language = '',
         string $country = '',
         string $format = 'markdown',
+        string $cdn = '',
     ): void {
         $connection = $this->connectionPool->getConnectionForTable(self::TABLE_NAME);
         $connection->insert(
@@ -48,6 +49,7 @@ class AiBotDatabaseStorage
                 'language' => $language,
                 'country' => $country,
                 'format' => $format,
+                'cdn' => $cdn,
             ],
             [
                 'page' => ParameterType::INTEGER,
@@ -57,6 +59,7 @@ class AiBotDatabaseStorage
                 'language' => ParameterType::STRING,
                 'country' => ParameterType::STRING,
                 'format' => ParameterType::STRING,
+                'cdn' => ParameterType::STRING,
             ]
         );
     }

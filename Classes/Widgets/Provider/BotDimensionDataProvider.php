@@ -19,7 +19,7 @@ use TYPO3\CMS\Dashboard\WidgetApi;
 
 class BotDimensionDataProvider
 {
-    private const ALLOWED_DIMENSIONS = ['bot_name', 'bot_type', 'country', 'language', 'format'];
+    private const ALLOWED_DIMENSIONS = ['bot_name', 'bot_type', 'country', 'language', 'format', 'cdn'];
 
     /** @var array<int, list<int>> */
     private array $pageIdCache = [];
@@ -33,69 +33,8 @@ class BotDimensionDataProvider
      */
     public function getChartData(string $dimension, int $days, ?int $rootPageId = null): array
     {
-        if (!in_array($dimension, self::ALLOWED_DIMENSIONS, true)) {
-            throw new \InvalidArgumentException(
-                sprintf('Invalid dimension "%s". Allowed: %s', $dimension, implode(', ', self::ALLOWED_DIMENSIONS)),
-                1740000000
-            );
-        }
-
         $start = new \DateTimeImmutable('-' . $days . ' days 00:00:00');
-        $startTs = $start->getTimestamp();
-
-        $connection = $this->connectionPool->getConnectionForTable(AiBotDatabaseStorage::TABLE_NAME);
-
-        // Raw table: count by dimension column
-        $quotedDimension = $connection->quoteIdentifier($dimension);
-        $rawSql = 'SELECT ' . $quotedDimension . ' AS dim_value, COUNT(*) AS hits'
-            . ' FROM ' . AiBotDatabaseStorage::TABLE_NAME
-            . ' WHERE timestamp >= ? AND ' . $quotedDimension . ' != \'\'';
-        $rawParams = [$startTs];
-        $rawTypes = [ParameterType::INTEGER];
-
-        if ($rootPageId !== null) {
-            $pageIds = $this->getPageIdsInRootline($rootPageId);
-            if ($pageIds === []) {
-                $pageIds = [0];
-            }
-            $rawSql .= ' AND page IN (' . implode(',', array_map('intval', $pageIds)) . ')';
-        }
-
-        $rawSql .= ' GROUP BY dim_value';
-        $rawResults = $connection->executeQuery($rawSql, $rawParams, $rawTypes)->fetchAllAssociative();
-
-        // Stats tables
-        $statsTables = [
-            AiBotDatabaseStorage::TABLE_HOURLY_STATS => 'hour',
-            AiBotDatabaseStorage::TABLE_DAILY_STATS => 'day',
-            AiBotDatabaseStorage::TABLE_MONTHLY_STATS => 'month',
-        ];
-
-        $totals = [];
-        foreach ($rawResults as $row) {
-            $totals[$row['dim_value']] = ($totals[$row['dim_value']] ?? 0) + (int)$row['hits'];
-        }
-
-        foreach ($statsTables as $table => $timeField) {
-            $sql = 'SELECT value, SUM(hits) AS total_hits'
-                . ' FROM ' . $table
-                . ' WHERE dimension = ? AND ' . $timeField . ' >= ?';
-            $params = [$dimension, $startTs];
-            $types = [ParameterType::STRING, ParameterType::INTEGER];
-
-            if ($rootPageId !== null) {
-                $sql .= ' AND site_root = ?';
-                $params[] = $rootPageId;
-                $types[] = ParameterType::INTEGER;
-            }
-
-            $sql .= ' GROUP BY value';
-            $results = $connection->executeQuery($sql, $params, $types)->fetchAllAssociative();
-
-            foreach ($results as $row) {
-                $totals[$row['value']] = ($totals[$row['value']] ?? 0) + (int)$row['total_hits'];
-            }
-        }
+        $totals = $this->getTotals($dimension, $start->getTimestamp(), null, $rootPageId);
 
         arsort($totals);
 
@@ -127,6 +66,89 @@ class BotDimensionDataProvider
                 ],
             ],
         ];
+    }
+
+    /**
+     * Sums the hits per value of one dimension over the raw table and all
+     * aggregation levels. Empty values are left out. Aggregated rows are
+     * matched by the start of their hour, day or month.
+     *
+     * @return array<string, int> Hits by dimension value
+     */
+    public function getTotals(string $dimension, int $startTs, ?int $endTs = null, ?int $rootPageId = null): array
+    {
+        if (!in_array($dimension, self::ALLOWED_DIMENSIONS, true)) {
+            throw new \InvalidArgumentException(
+                sprintf('Invalid dimension "%s". Allowed: %s', $dimension, implode(', ', self::ALLOWED_DIMENSIONS)),
+                1740000000
+            );
+        }
+
+        $connection = $this->connectionPool->getConnectionForTable(AiBotDatabaseStorage::TABLE_NAME);
+
+        $quotedDimension = $connection->quoteIdentifier($dimension);
+        $rawSql = 'SELECT ' . $quotedDimension . ' AS dim_value, COUNT(*) AS hits'
+            . ' FROM ' . AiBotDatabaseStorage::TABLE_NAME
+            . ' WHERE timestamp >= ? AND ' . $quotedDimension . ' != \'\'';
+        $rawParams = [$startTs];
+        $rawTypes = [ParameterType::INTEGER];
+
+        if ($endTs !== null) {
+            $rawSql .= ' AND timestamp < ?';
+            $rawParams[] = $endTs;
+            $rawTypes[] = ParameterType::INTEGER;
+        }
+
+        if ($rootPageId !== null) {
+            $pageIds = $this->getPageIdsInRootline($rootPageId);
+            if ($pageIds === []) {
+                $pageIds = [0];
+            }
+            $rawSql .= ' AND page IN (' . implode(',', array_map('intval', $pageIds)) . ')';
+        }
+
+        $rawSql .= ' GROUP BY dim_value';
+        $rawResults = $connection->executeQuery($rawSql, $rawParams, $rawTypes)->fetchAllAssociative();
+
+        $totals = [];
+        foreach ($rawResults as $row) {
+            $totals[(string)$row['dim_value']] = ($totals[(string)$row['dim_value']] ?? 0) + (int)$row['hits'];
+        }
+
+        $statsTables = [
+            AiBotDatabaseStorage::TABLE_HOURLY_STATS => 'hour',
+            AiBotDatabaseStorage::TABLE_DAILY_STATS => 'day',
+            AiBotDatabaseStorage::TABLE_MONTHLY_STATS => 'month',
+        ];
+
+        foreach ($statsTables as $table => $timeField) {
+            $sql = 'SELECT value, SUM(hits) AS total_hits'
+                . ' FROM ' . $table
+                . ' WHERE dimension = ? AND ' . $timeField . ' >= ?';
+            $params = [$dimension, $startTs];
+            $types = [ParameterType::STRING, ParameterType::INTEGER];
+
+            if ($endTs !== null) {
+                $sql .= ' AND ' . $timeField . ' < ?';
+                $params[] = $endTs;
+                $types[] = ParameterType::INTEGER;
+            }
+
+            if ($rootPageId !== null) {
+                $sql .= ' AND site_root = ?';
+                $params[] = $rootPageId;
+                $types[] = ParameterType::INTEGER;
+            }
+
+            $sql .= ' GROUP BY value';
+            $results = $connection->executeQuery($sql, $params, $types)->fetchAllAssociative();
+
+            foreach ($results as $row) {
+                $totals[(string)$row['value']] = ($totals[(string)$row['value']] ?? 0) + (int)$row['total_hits'];
+            }
+        }
+
+        return $totals;
     }
 
     protected function getPageIdsInRootline(int $rootPageId): array

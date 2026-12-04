@@ -15,6 +15,7 @@ namespace B13\AiBotTracker\Tests\Functional\Middleware;
 use B13\AiBotTracker\Middleware\AiBotTrackingMiddleware;
 use B13\AiBotTracker\Service\AiBotRecorder;
 use B13\AiBotTracker\Service\BotIdentifier;
+use B13\AiBotTracker\Service\CdnDetector;
 use B13\AiBotTracker\Storage\AiBotDatabaseStorage;
 use B13\ViewTracker\Event\EnrichTrackingDataEvent;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -56,6 +57,7 @@ final class AiBotTrackingMiddlewareTest extends FunctionalTestCase
         self::assertSame(BotIdentifier::TYPE_AI, $rows[0]['bot_type']);
         self::assertSame(AiBotRecorder::FORMAT_HTML, $rows[0]['format']);
         self::assertSame('de', $rows[0]['language']);
+        self::assertSame('', $rows[0]['cdn']);
         self::assertEqualsWithDelta(time(), (int)$rows[0]['timestamp'], 5);
     }
 
@@ -155,6 +157,16 @@ final class AiBotTrackingMiddlewareTest extends FunctionalTestCase
     }
 
     #[Test]
+    public function cdnInFrontOfTheSiteIsRecorded(): void
+    {
+        $this->process($this->request(self::CHATGPT)->withHeader('CF-Ray', '8f1c2d3e4f5a6b7c-FRA'));
+
+        $rows = $this->countedRows();
+        self::assertCount(1, $rows);
+        self::assertSame('cloudflare', $rows[0]['cdn']);
+    }
+
+    #[Test]
     public function failingStorageDoesNotBreakThePage(): void
     {
         $this->getConnectionPool()->getConnectionForTable(AiBotDatabaseStorage::TABLE_NAME)
@@ -189,7 +201,7 @@ final class AiBotTrackingMiddlewareTest extends FunctionalTestCase
         };
         $subject = new AiBotTrackingMiddleware(
             new BotIdentifier(),
-            new AiBotRecorder($this->get(AiBotDatabaseStorage::class), $eventDispatcher),
+            new AiBotRecorder($this->get(AiBotDatabaseStorage::class), $eventDispatcher, new CdnDetector()),
         );
         return $subject->process($request, $handler);
     }

@@ -18,6 +18,7 @@ use B13\AiBotTracker\Widgets\BotTypeDistributionWidget;
 use B13\AiBotTracker\Widgets\CountryDistributionWidget;
 use B13\AiBotTracker\Widgets\Provider\AiBotTimelineDataProvider;
 use B13\AiBotTracker\Widgets\Provider\BotDimensionDataProvider;
+use B13\AiBotTracker\Widgets\Provider\MeasurementNoticeProvider;
 use B13\AiBotTracker\Widgets\Provider\TopBotsDataProvider;
 use B13\AiBotTracker\Widgets\Provider\TopPagesDataProvider;
 use B13\AiBotTracker\Widgets\SinglePageAiBotWidget;
@@ -32,6 +33,7 @@ use Symfony\Component\DependencyInjection\Loader\Configurator\ServicesConfigurat
 use Symfony\Component\DependencyInjection\Reference;
 use TYPO3\CMS\Backend\View\BackendViewFactory;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Dashboard\WidgetRegistry;
 use TYPO3\CMS\Dashboard\Widgets\WidgetRendererInterface;
 
@@ -63,6 +65,9 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
         $services->set($provider)
             ->arg('$connectionPool', new Reference(ConnectionPool::class));
     }
+    $services->set(MeasurementNoticeProvider::class)
+        ->arg('$dimensionDataProvider', new Reference(BotDimensionDataProvider::class))
+        ->arg('$siteFinder', new Reference(SiteFinder::class));
 
     // Widget registration table. The v14/v13 difference is the widget class
     // reference — every other field (icon, tile size, data provider, $options)
@@ -192,6 +197,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->arg('$backendViewFactory', new Reference(BackendViewFactory::class))
             ->arg('$siteRootRepository', new Reference(SiteRootRepository::class))
             ->arg('$options', $widget['options'])
+            ->call('setMeasurementNoticeProvider', [new Reference(MeasurementNoticeProvider::class)])
             ->tag('dashboard.widget', [
                 'identifier'     => 'aibottracker-' . $widget['identifier'],
                 'groupNames'     => 'aibottracker',
@@ -223,6 +229,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->arg('$options', [
                 'days' => 7,
             ])
+            ->call('setMeasurementNoticeProvider', [new Reference(MeasurementNoticeProvider::class)])
             ->tag('dashboard.widget', [
                 'identifier'     => 'aibottracker-singlePageTracker',
                 'groupNames'     => 'aibottracker',

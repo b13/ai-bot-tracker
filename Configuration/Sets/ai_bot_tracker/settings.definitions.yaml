@@ -15,3 +15,7 @@ settings:
     type: string
     default: 'ai_crawler,unknown'
     label: 'Comma-separated bot types counted on HTML pages: ai_crawler, unknown (looks automated, not identified), search_engine, feed_reader, bot (other known bots such as SEO crawlers and uptime monitors). Search engines and other bots fetch HTML pages often and are off by default.'
+  ai_bot_tracker.cdn.bypassConfigured:
+    type: bool
+    default: false
+    label: 'Bot requests bypass the CDN cache. When a CDN or caching proxy is detected, the dashboard widgets mark the numbers as a lower bound, because pages answered from the cache are not counted. Set this once the CDN forwards bot requests to TYPO3.'

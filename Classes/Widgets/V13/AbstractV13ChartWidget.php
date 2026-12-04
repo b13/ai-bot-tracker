@@ -31,7 +31,7 @@ abstract class AbstractV13ChartWidget extends AbstractV13AiBotWidget implements 
     protected function renderChartShell(string $template): string
     {
         $rootPageId = $this->rootPageIdFromOptions();
-        $siteContext = $this->resolveSiteContext($rootPageId);
+        $siteContext = $this->resolveFooterContext($rootPageId);
 
         $view = $this->backendViewFactory->create($this->request, ['typo3/cms-dashboard', 'b13/ai-bot-tracker']);
         $view->assignMultiple([

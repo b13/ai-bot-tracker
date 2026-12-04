@@ -30,6 +30,7 @@ class AiBotRecorder
     public function __construct(
         private readonly AiBotDatabaseStorage $storage,
         private readonly EventDispatcherInterface $eventDispatcher,
+        private readonly CdnDetector $cdnDetector,
     ) {}
 
     /**
@@ -52,6 +53,7 @@ class AiBotRecorder
             language: $trackingData->language,
             country: $trackingData->country,
             format: $format,
+            cdn: $this->cdnDetector->detect($request),
         );
     }
 

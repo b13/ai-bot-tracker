@@ -1,8 +1,29 @@
 {
 	"name": "b13/ai-bot-tracker",
 	"type": "typo3-cms-extension",
-	"description": "Track AI bot consumption of Markdown pages — timelines, bot identification, countries",
+	"description": "Count how often AI agents and other bots fetch your TYPO3 pages, as HTML or Markdown",
 	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"TYPO3",
+		"extension",
+		"AI",
+		"bots",
+		"crawler",
+		"statistics",
+		"markdown"
+	],
+	"homepage": "https://b13.com",
+	"authors": [
+		{
+			"name": "b13 GmbH",
+			"homepage": "https://b13.com"
+		}
+	],
+	"support": {
+		"email": "typo3@b13.com",
+		"issues": "https://github.com/b13/ai-bot-tracker/issues",
+		"source": "https://github.com/b13/ai-bot-tracker"
+	},
 	"require": {
 		"php": "^8.2",
 		"typo3/cms-backend": "^13.4 || ^14",
@@ -20,7 +41,11 @@
 	"extra": {
 		"typo3/cms": {
 			"extension-key": "ai_bot_tracker",
-			"web-dir": ".Build/public"
+			"version": "1.1.0",
+			"web-dir": ".Build/public",
+			"Package": {
+				"providesPackages": {}
+			}
 		}
 	},
 	"autoload": {

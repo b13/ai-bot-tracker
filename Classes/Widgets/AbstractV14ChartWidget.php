@@ -37,7 +37,7 @@ abstract class AbstractV14ChartWidget extends AbstractV14AiBotWidget implements 
     {
         $this->context = $context;
         $rootPageId = $this->resolveRootPageId($context);
-        $siteContext = $this->resolveSiteContext($rootPageId);
+        $siteContext = $this->resolveFooterContext($rootPageId);
 
         $view = $this->backendViewFactory->create($context->request, ['typo3/cms-dashboard', 'b13/ai-bot-tracker']);
         $view->assignMultiple([

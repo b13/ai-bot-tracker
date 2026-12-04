@@ -26,18 +26,11 @@ use TYPO3\CMS\Dashboard\WidgetApi;
 
 class AiBotTimelineDataProvider
 {
-    private Locale $locale;
+    private ?Locale $locale = null;
 
     public function __construct(
         private readonly ConnectionPool $connectionPool,
-    ) {
-        $user = $GLOBALS['BE_USER'];
-        if ($user->user['lang'] ?? false) {
-            $this->locale = GeneralUtility::makeInstance(Locales::class)->createLocale($user->user['lang']);
-        } else {
-            $this->locale = new Locale();
-        }
-    }
+    ) {}
 
     public function getChartData(int $days = 30, ?int $rootPageId = null): array
     {
@@ -60,11 +53,11 @@ class AiBotTimelineDataProvider
         $dataPerDay = [];
         foreach ($period as $periodDate) {
             if ($days <= 7) {
-                $labels[] = $dateFormatter->format($periodDate, 'E', $this->locale);
+                $labels[] = $dateFormatter->format($periodDate, 'E', $this->getLocale());
             } elseif ($days <= 31) {
-                $labels[] = $dateFormatter->format($periodDate, 'd', $this->locale);
+                $labels[] = $dateFormatter->format($periodDate, 'd', $this->getLocale());
             } else {
-                $labels[] = $dateFormatter->format($periodDate, 'd M', $this->locale);
+                $labels[] = $dateFormatter->format($periodDate, 'd M', $this->getLocale());
             }
 
             $start = $periodDate;
@@ -164,5 +157,21 @@ class AiBotTimelineDataProvider
                 $this->collectChildPageIds($allPages, (int)$page['uid'], $pageIds);
             }
         }
+    }
+
+    /**
+     * The locale of the logged-in backend user, resolved on first use. The
+     * provider is also built without a backend user (CLI, tests), where the
+     * default locale is used.
+     */
+    private function getLocale(): Locale
+    {
+        if ($this->locale === null) {
+            $language = $GLOBALS['BE_USER']->user['lang'] ?? '';
+            $this->locale = is_string($language) && $language !== ''
+                ? GeneralUtility::makeInstance(Locales::class)->createLocale($language)
+                : new Locale();
+        }
+        return $this->locale;
     }
 }

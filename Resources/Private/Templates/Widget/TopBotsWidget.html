@@ -64,13 +64,6 @@
     </f:if>
 </f:section>
 <f:section name="footer">
-    <f:if condition="{siteInfo}">
-        <f:then>
-            <span style="display: inline-block; margin-top: 0.5rem;"><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.site" />: {siteInfo.name} ({siteInfo.uid})</span>
-        </f:then>
-        <f:else if="{hasMultipleSites}">
-            <span style="display: inline-block; margin-top: 0.5rem;"><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.site" />: <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.allSites" /></span>
-        </f:else>
-    </f:if>
+    <f:render partial="Widget/AiBotTrackerFooter" arguments="{_all}" />
 </f:section>
 </html>

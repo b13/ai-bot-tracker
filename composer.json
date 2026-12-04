@@ -20,6 +20,7 @@
 		}
 	],
 	"support": {
+		"docs": "https://b13.com/typo3-extensions/ai-bot-tracker",
 		"email": "typo3@b13.com",
 		"issues": "https://github.com/b13/ai-bot-tracker/issues",
 		"source": "https://github.com/b13/ai-bot-tracker"

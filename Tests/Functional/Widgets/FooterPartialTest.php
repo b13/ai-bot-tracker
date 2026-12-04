@@ -37,7 +37,7 @@ final class FooterPartialTest extends FunctionalTestCase
         ]);
 
         self::assertStringContainsString('Lower bound: requests come through Cloudflare.', $html);
-        self::assertStringContainsString('href="https://github.com/b13/ai-bot-tracker#counting-behind-a-cdn"', $html);
+        self::assertStringContainsString('href="https://github.com/b13/ai-bot-tracker/blob/main/Documentation/WhatTheNumbersMean.md#counting-behind-a-cdn"', $html);
         self::assertStringContainsString('Not identified: 30 % of the fetches', $html);
         self::assertStringContainsString('Up from 10 % in the previous period', $html);
         self::assertStringContainsString('Fetched does not mean used', $html);

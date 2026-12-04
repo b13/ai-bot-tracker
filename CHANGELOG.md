@@ -46,6 +46,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   before `matomo/device-detector`, and plain browser user agents skip the
   detector entirely.
 
+### Fixed
+
+- **No warning without a backend user.** The timeline data provider no
+  longer reads the backend user when it is built, only when it formats chart
+  labels. Building it from the CLI or in tests no longer triggers a warning.
+
 ## [1.0.0] — 2026-06-17
 
 First release. Counts Markdown deliveries of `b13/ai-bots-love-markdown` by

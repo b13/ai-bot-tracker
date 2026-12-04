@@ -59,6 +59,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   longer reads the backend user when it is built, only when it formats chart
   labels. Building it from the CLI or in tests no longer triggers a warning.
   The same applies to the single page widget.
+- **The Page module works on every database.** The statistics block grouped
+  fetches by day with MySQL date functions, which broke the Page module on
+  SQLite and PostgreSQL for every page with fetches. Days now follow the PHP
+  time zone instead of the database's.
 - **Top AI Bots is ordered by hits.** The widget sorted the bots by name
   instead of by the number of fetches.
 

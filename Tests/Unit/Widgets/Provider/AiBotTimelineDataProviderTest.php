@@ -15,6 +15,7 @@ namespace B13\AiBotTracker\Tests\Unit\Widgets\Provider;
 use B13\AiBotTracker\Widgets\Provider\AiBotTimelineDataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Localization\Locale;
 use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 final class AiBotTimelineDataProviderTest extends UnitTestCase
@@ -27,5 +28,16 @@ final class AiBotTimelineDataProviderTest extends UnitTestCase
         $provider = new AiBotTimelineDataProvider($this->createMock(ConnectionPool::class));
 
         self::assertInstanceOf(AiBotTimelineDataProvider::class, $provider);
+    }
+
+    #[Test]
+    public function usesDefaultLocaleWithoutBackendUser(): void
+    {
+        unset($GLOBALS['BE_USER']);
+
+        $provider = new AiBotTimelineDataProvider($this->createMock(ConnectionPool::class));
+        $locale = (new \ReflectionMethod($provider, 'getLocale'))->invoke($provider);
+
+        self::assertEquals(new Locale(), $locale);
     }
 }

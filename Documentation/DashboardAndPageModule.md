@@ -4,6 +4,8 @@
 
 The widgets are grouped under **AI Bot Tracker** in the TYPO3 Dashboard.
 
+![The AI Bot Analytics preset dashboard with six widgets](Images/dashboard-ai-bot-analytics.png)
+
 | Widget | Periods | TYPO3 |
 |---|---|---|
 | **Top AI Bots**—the most active bots, with a trend against the previous period | 7 days, 30 days | v13, v14 |
@@ -45,12 +47,16 @@ the bypass examples, and the reminder that a fetch does not mean the content
 was used. Hover over a note for the full explanation. What the notes mean and
 what to do about them is in [What the Numbers Mean](WhatTheNumbersMean.md).
 
+![The Top AI Bots widget with bot name, type, hits, and trend, and the footer line with the notes on the CDN lower bound and unidentified fetches](Images/widget-top-ai-bots.png)
+
 ## Page Module Statistics
 
 The Page module shows a short statistics block above the content of a page:
 the number of fetches, the five most active bots with their type, and the
 fetches per day for the last seven days. Translations of the page are counted
 together with it. Pages without any fetch show no block.
+
+![The statistics block in the Page module: total fetches, the five most active bots with their type, and fetches per day for the last seven days](Images/page-module-statistics.png)
 
 The block reads the raw table only. After the
 [aggregation](Configuration.md#the-aggregation-command) has moved older rows

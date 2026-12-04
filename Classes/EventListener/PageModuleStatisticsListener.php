@@ -180,14 +180,13 @@ final class PageModuleStatisticsListener
         $placeholders = implode(',', array_fill(0, count($pageIds), '?'));
         $startTs = strtotime("-{$days} days midnight");
 
-        $sql = 'SELECT DATE(FROM_UNIXTIME(timestamp)) AS date, COUNT(*) AS hits'
-            . ' FROM ' . AiBotDatabaseStorage::TABLE_NAME
-            . ' WHERE page IN (' . $placeholders . ') AND timestamp >= ?'
-            . ' GROUP BY date'
-            . ' ORDER BY date ASC';
+        // Grouped by day in PHP: database date functions differ between
+        // platforms and would use the database time zone, not PHP's.
+        $sql = 'SELECT timestamp FROM ' . AiBotDatabaseStorage::TABLE_NAME
+            . ' WHERE page IN (' . $placeholders . ') AND timestamp >= ?';
 
         $params = [...$pageIds, $startTs];
-        $rows = $connection->executeQuery($sql, $params)->fetchAllAssociative();
+        $timestamps = $connection->executeQuery($sql, $params)->fetchFirstColumn();
 
         // Fill in missing days with zero (including today)
         $result = [];
@@ -195,8 +194,9 @@ final class PageModuleStatisticsListener
         $current = (new \DateTimeImmutable("-{$days} days midnight", $tz));
         $end = new \DateTimeImmutable('today', $tz);
         $hitsByDate = [];
-        foreach ($rows as $row) {
-            $hitsByDate[$row['date']] = (int)$row['hits'];
+        foreach ($timestamps as $timestamp) {
+            $date = (new \DateTimeImmutable('@' . (int)$timestamp))->setTimezone($tz)->format('Y-m-d');
+            $hitsByDate[$date] = ($hitsByDate[$date] ?? 0) + 1;
         }
         while ($current <= $end) {
             $dateStr = $current->format('Y-m-d');

@@ -227,6 +227,14 @@
                 <source>Most active:</source>
                 <target>Am aktivsten:</target>
             </trans-unit>
+            <trans-unit id="dashboardPreset.title">
+                <source>AI Bot Analytics</source>
+                <target>KI-Bot-Analyse</target>
+            </trans-unit>
+            <trans-unit id="dashboardPreset.description">
+                <source>Shows which AI bots fetch your pages, which pages, and how often.</source>
+                <target>Zeigt, welche KI-Bots deine Seiten abrufen, welche Seiten und wie oft.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

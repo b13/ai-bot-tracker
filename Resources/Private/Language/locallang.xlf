@@ -171,6 +171,12 @@
             <trans-unit id="pageModule.topBots">
                 <source>Most active:</source>
             </trans-unit>
+            <trans-unit id="dashboardPreset.title">
+                <source>AI Bot Analytics</source>
+            </trans-unit>
+            <trans-unit id="dashboardPreset.description">
+                <source>Shows which AI bots fetch your pages, which pages, and how often.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

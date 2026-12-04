@@ -1,30 +1,25 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
-<div style="margin-top: 0.5rem;">
+<f:variable name="ll" value="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer." />
+<div class="small" style="margin-top: 0.5rem;">
     <f:if condition="{siteInfo}">
         <f:then>
-            <div><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.site" />: {siteInfo.name} ({siteInfo.uid})</div>
+            <div><f:translate key="{ll}site" />: {siteInfo.name} ({siteInfo.uid})</div>
         </f:then>
         <f:else if="{hasMultipleSites}">
-            <div><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.site" />: <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.allSites" /></div>
+            <div><f:translate key="{ll}site" />: <f:translate key="{ll}allSites" /></div>
         </f:else>
     </f:if>
     <f:if condition="{measurement}">
-        <f:if condition="{measurement.cdnLowerBound}">
-            <div class="text-warning" data-ai-bot-tracker-notice="cdn">
-                <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.cdnLowerBound" arguments="{0: measurement.cdnLabel}" />
-                <a href="https://github.com/b13/ai-bot-tracker/blob/main/Documentation/WhatTheNumbersMean.md#counting-behind-a-cdn" target="_blank" rel="noopener noreferrer" data-ai-bot-tracker-notice="cdn-docs"><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.cdnBypassDocs" /></a>
-            </div>
-        </f:if>
-        <f:if condition="{measurement.total} > 0">
-            <div data-ai-bot-tracker-notice="unidentified">
-                <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.unidentified" arguments="{0: measurement.unidentifiedPercent}" />
-                <f:if condition="{measurement.unidentifiedSpike}">
-                    <strong class="text-warning" data-ai-bot-tracker-notice="spike"><f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.unidentifiedSpike" arguments="{0: measurement.previousUnidentifiedPercent}" /></strong>
-                </f:if>
-            </div>
-        </f:if>
-        <div class="text-body-secondary" data-ai-bot-tracker-notice="fetched">
-            <f:translate key="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:widget.footer.fetchedNotUsed" />
+        <div class="text-body-secondary">
+            <f:if condition="{measurement.cdnLowerBound}">
+                <span class="text-warning" data-ai-bot-tracker-notice="cdn" title="{f:translate(key: '{ll}cdnLowerBound', arguments: {0: measurement.cdnLabel})}"><f:translate key="{ll}cdnLowerBound.short" arguments="{0: measurement.cdnLabel}" /></span>
+                (<a href="https://github.com/b13/ai-bot-tracker/blob/main/Documentation/WhatTheNumbersMean.md#counting-behind-a-cdn" target="_blank" rel="noopener noreferrer" data-ai-bot-tracker-notice="cdn-docs"><f:translate key="{ll}cdnBypassDocs" /></a>) ·
+            </f:if>
+            <f:if condition="{measurement.total} > 0">
+                <span data-ai-bot-tracker-notice="unidentified" title="{f:translate(key: '{ll}unidentified', arguments: {0: measurement.unidentifiedPercent})}"><f:translate key="{ll}unidentified.short" arguments="{0: measurement.unidentifiedPercent}" /></span><f:if condition="{measurement.unidentifiedSpike}">
+                    <strong class="text-warning" data-ai-bot-tracker-notice="spike" title="{f:translate(key: '{ll}unidentifiedSpike', arguments: {0: measurement.previousUnidentifiedPercent})}"><f:translate key="{ll}unidentifiedSpike.short" arguments="{0: measurement.previousUnidentifiedPercent}" /></strong></f:if> ·
+            </f:if>
+            <span data-ai-bot-tracker-notice="fetched" title="{f:translate(key: '{ll}fetchedNotUsed')}"><f:translate key="{ll}fetchedNotUsed.short" /></span>
         </div>
     </f:if>
 </div>

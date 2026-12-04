@@ -39,9 +39,10 @@ TYPO3 v13 has no settings per widget, so the v13 widgets always show all sites.
 
 ## The Widget Footer
 
-Below the numbers, each widget names the site and adds up to three notes:
-the share of unidentified fetches, the lower bound behind a CDN, and the
-reminder that a fetch does not mean the content was used. What they mean and
+Below the numbers, each widget names the site and adds a line of short notes:
+the share of unidentified fetches, the lower bound behind a CDN with a link to
+the bypass examples, and the reminder that a fetch does not mean the content
+was used. Hover over a note for the full explanation. What the notes mean and
 what to do about them is in [What the Numbers Mean](WhatTheNumbersMean.md).
 
 ## Page Module Statistics

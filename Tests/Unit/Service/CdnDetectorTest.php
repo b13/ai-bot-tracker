@@ -41,4 +41,12 @@ final class CdnDetectorTest extends UnitTestCase
 
         self::assertSame($expected, (new CdnDetector())->detect($request));
     }
+
+    #[Test]
+    public function labelReturnsTheProductName(): void
+    {
+        self::assertSame('Cloudflare', CdnDetector::label('cloudflare'));
+        self::assertSame('CloudFront', CdnDetector::label('cloudfront'));
+        self::assertSame('other-cdn', CdnDetector::label('other-cdn'));
+    }
 }

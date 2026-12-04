@@ -116,6 +116,7 @@ final class MeasurementNoticeProviderTest extends FunctionalTestCase
         $notices = $this->subject([$this->site(false)])->getNotices(30, null, self::NOW);
 
         self::assertSame('cloudflare', $notices['cdn']);
+        self::assertSame('Cloudflare', $notices['cdnLabel']);
         self::assertTrue($notices['cdnLowerBound']);
     }
 

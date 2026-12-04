@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 return [
     'aiBotAnalytics' => [
-        'title' => 'AI Bot Analytics',
-        'description' => 'Dashboard preset for monitoring pages fetched by AI bots',
+        'title' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:dashboardPreset.title',
+        'description' => 'LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:dashboardPreset.description',
         'iconIdentifier' => 'content-widget-chart-bar',
         'defaultWidgets' => [
             'aibottracker-topBotsLast7Days',

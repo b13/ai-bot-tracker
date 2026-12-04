@@ -55,3 +55,11 @@ jobs:
           VERSION: ${{ steps.release.outputs.version }}
           COMMENT: ${{ steps.release.outputs.comment }}
         run: php ~/.composer/vendor/bin/tailor ter:publish --comment "${COMMENT}" "${VERSION}"
+
+      - name: Update TER links
+        run: |
+          php ~/.composer/vendor/bin/tailor ter:update \
+            --composer "$(jq -r .name composer.json)" \
+            --manual "$(jq -r .support.docs composer.json)" \
+            --repository "$(jq -r .support.source composer.json)" \
+            --issues "$(jq -r .support.issues composer.json)"

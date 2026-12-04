@@ -33,7 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   including the single page widget, shows the share of fetches that cannot be
   attributed to a known bot, marks a sharp rise of that share against the
   previous period, and notes that a fetch does not mean the content was used
-  in an answer.
+  in an answer. The notes take one short line; hover over a note for the full
+  explanation.
 - **CDN detection.** When requests come through Cloudflare, CloudFront,
   Fastly, Akamai, or Varnish, the widgets mark the numbers as a lower bound,
   because pages answered from the cache are not counted. Set
@@ -58,6 +59,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   longer reads the backend user when it is built, only when it formats chart
   labels. Building it from the CLI or in tests no longer triggers a warning.
   The same applies to the single page widget.
+- **Top AI Bots is ordered by hits.** The widget sorted the bots by name
+  instead of by the number of fetches.
 
 ## [1.0.0] — 2026-06-17
 

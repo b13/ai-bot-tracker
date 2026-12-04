@@ -36,11 +36,12 @@ final class FooterPartialTest extends FunctionalTestCase
             'cdnLowerBound' => true,
         ]);
 
-        self::assertStringContainsString('Lower bound: requests come through Cloudflare.', $html);
+        self::assertStringContainsString('Lower bound: Cloudflare cache not counted', $html);
+        self::assertStringContainsString('title="Lower bound: requests come through Cloudflare.', $html);
         self::assertStringContainsString('href="https://github.com/b13/ai-bot-tracker/blob/main/Documentation/WhatTheNumbersMean.md#counting-behind-a-cdn"', $html);
-        self::assertStringContainsString('Not identified: 30 % of the fetches', $html);
-        self::assertStringContainsString('Up from 10 % in the previous period', $html);
-        self::assertStringContainsString('Fetched does not mean used', $html);
+        self::assertStringContainsString('30 % not identified', $html);
+        self::assertStringContainsString('(up from 10 %)', $html);
+        self::assertStringContainsString('Fetched, not necessarily used', $html);
     }
 
     #[Test]
@@ -58,7 +59,7 @@ final class FooterPartialTest extends FunctionalTestCase
 
         self::assertStringNotContainsString('data-ai-bot-tracker-notice="cdn"', $html);
         self::assertStringNotContainsString('data-ai-bot-tracker-notice="unidentified"', $html);
-        self::assertStringContainsString('Fetched does not mean used', $html);
+        self::assertStringContainsString('Fetched, not necessarily used', $html);
     }
 
     #[Test]
@@ -70,6 +71,7 @@ final class FooterPartialTest extends FunctionalTestCase
         self::assertStringStartsWith('Untergrenze: Die Abrufe laufen über %s.', $languageService->sL($prefix . 'cdnLowerBound'));
         self::assertStringStartsWith('Nicht einzuordnen: %s %% der Abrufe', $languageService->sL($prefix . 'unidentified'));
         self::assertStringStartsWith('Abgerufen heißt nicht verwendet', $languageService->sL($prefix . 'fetchedNotUsed'));
+        self::assertSame('Untergrenze: %s-Cache nicht gezählt', $languageService->sL($prefix . 'cdnLowerBound.short'));
     }
 
     private function render(array $measurement): string

@@ -229,6 +229,7 @@ return function (ContainerConfigurator $configurator, ContainerBuilder $containe
             ->arg('$options', [
                 'days' => 7,
             ])
+            ->call('setMeasurementNoticeProvider', [new Reference(MeasurementNoticeProvider::class)])
             ->tag('dashboard.widget', [
                 'identifier'     => 'aibottracker-singlePageTracker',
                 'groupNames'     => 'aibottracker',

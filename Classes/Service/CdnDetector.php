@@ -44,6 +44,25 @@ class CdnDetector
     ];
 
     /**
+     * Product names for display.
+     */
+    private const LABELS = [
+        'cloudflare' => 'Cloudflare',
+        'cloudfront' => 'CloudFront',
+        'fastly' => 'Fastly',
+        'akamai' => 'Akamai',
+        'varnish' => 'Varnish',
+    ];
+
+    /**
+     * The product name of a short CDN name, for display.
+     */
+    public static function label(string $cdn): string
+    {
+        return self::LABELS[$cdn] ?? $cdn;
+    }
+
+    /**
      * @return string Short CDN name, or an empty string when none was detected.
      */
     public function detect(ServerRequestInterface $request): string

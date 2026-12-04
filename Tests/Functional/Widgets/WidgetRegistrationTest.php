@@ -14,7 +14,9 @@ namespace B13\AiBotTracker\Tests\Functional\Widgets;
 
 use B13\AiBotTracker\Widgets\AbstractAiBotWidget;
 use B13\AiBotTracker\Widgets\Provider\MeasurementNoticeProvider;
+use B13\AiBotTracker\Widgets\SinglePageAiBotWidget;
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Dashboard\Widgets\WidgetRendererInterface;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 final class WidgetRegistrationTest extends FunctionalTestCase
@@ -31,5 +33,17 @@ final class WidgetRegistrationTest extends FunctionalTestCase
             $provider = (new \ReflectionProperty(AbstractAiBotWidget::class, 'measurementNoticeProvider'))->getValue($widget);
             self::assertInstanceOf(MeasurementNoticeProvider::class, $provider, $identifier);
         }
+    }
+
+    #[Test]
+    public function singlePageWidgetReceivesTheMeasurementNotices(): void
+    {
+        if (!interface_exists(WidgetRendererInterface::class)) {
+            self::markTestSkipped('The single page widget is registered on TYPO3 v14 only.');
+        }
+        $widget = $this->get('dashboard.widget.aibottracker.singlePageTracker');
+        self::assertInstanceOf(SinglePageAiBotWidget::class, $widget);
+        $provider = (new \ReflectionProperty(SinglePageAiBotWidget::class, 'measurementNoticeProvider'))->getValue($widget);
+        self::assertInstanceOf(MeasurementNoticeProvider::class, $provider);
     }
 }

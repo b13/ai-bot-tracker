@@ -13,6 +13,7 @@ declare(strict_types=1);
 namespace B13\AiBotTracker\Widgets\Provider;
 
 use B13\AiBotTracker\Service\BotIdentifier;
+use B13\AiBotTracker\Service\CdnDetector;
 use TYPO3\CMS\Core\Exception\SiteNotFoundException;
 use TYPO3\CMS\Core\Site\SiteFinder;
 
@@ -60,7 +61,7 @@ class MeasurementNoticeProvider
     ) {}
 
     /**
-     * @return array{total: int, unidentifiedPercent: int, previousUnidentifiedPercent: int|null, unidentifiedSpike: bool, cdn: string, cdnLowerBound: bool}
+     * @return array{total: int, unidentifiedPercent: int, previousUnidentifiedPercent: int|null, unidentifiedSpike: bool, cdn: string, cdnLabel: string, cdnLowerBound: bool}
      */
     public function getNotices(int $days, ?int $rootPageId = null, ?int $now = null): array
     {
@@ -100,6 +101,7 @@ class MeasurementNoticeProvider
             'previousUnidentifiedPercent' => $previousShare !== null ? (int)round($previousShare) : null,
             'unidentifiedSpike' => $unidentifiedSpike,
             'cdn' => $cdn,
+            'cdnLabel' => CdnDetector::label($cdn),
             'cdnLowerBound' => $cdn !== '' && !$this->isCdnBypassConfigured($rootPageId),
         ];
     }

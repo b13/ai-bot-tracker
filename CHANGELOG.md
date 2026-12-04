@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-04
+
 **Upgrade notes.** Check these points when you update to this release:
 
 - **Run the database schema update** (`typo3 extension:setup` or the Install
@@ -26,14 +28,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   automated but match no known bot are stored with the bot type `unknown`.
 - **HTML vs. Markdown widget.** A doughnut chart shows how many pages bots
   fetched in each format over the last 30 days (TYPO3 v14).
-- **Widgets show what the numbers do not cover.** Each widget footer shows
-  the share of fetches that cannot be attributed to a known bot, marks a sharp
-  rise of that share against the previous period, and notes that a fetch does
-  not mean the content was used in an answer.
+- **Widgets show what the numbers do not cover.** Each widget footer,
+  including the single page widget, shows the share of fetches that cannot be
+  attributed to a known bot, marks a sharp rise of that share against the
+  previous period, and notes that a fetch does not mean the content was used
+  in an answer.
 - **CDN detection.** When requests come through Cloudflare, CloudFront,
   Fastly, Akamai, or Varnish, the widgets mark the numbers as a lower bound,
   because pages answered from the cache are not counted. Set
   `ai_bot_tracker.cdn.bypassConfigured` once bot requests bypass the cache.
+  The notice links to the bypass examples in the README.
 - **German labels** for all widgets.
 
 ### Changed
@@ -45,9 +49,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   before `matomo/device-detector`, and plain browser user agents skip the
   detector entirely.
 
+### Fixed
+
+- **No warning without a backend user.** The timeline data provider no
+  longer reads the backend user when it is built, only when it formats chart
+  labels. Building it from the CLI or in tests no longer triggers a warning.
+  The same applies to the single page widget.
+
 ## [1.0.0] — 2026-06-17
 
 First release. Counts Markdown deliveries of `b13/ai-bots-love-markdown` by
 bot, bot type, page, language, and country, rolls the data up into hourly,
 daily, and monthly tables, and shows it in dashboard widgets for TYPO3 v13
 and v14.
+
+[Unreleased]: https://github.com/b13/ai-bot-tracker/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/b13/ai-bot-tracker/compare/1.0.0...1.1.0
+[1.0.0]: https://github.com/b13/ai-bot-tracker/releases/tag/1.0.0

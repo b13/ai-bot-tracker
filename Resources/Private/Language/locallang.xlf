@@ -114,6 +114,9 @@
             <trans-unit id="widget.footer.cdnLowerBound">
                 <source>Lower bound: requests come through %s. Pages answered from its cache do not reach TYPO3 and are not counted. Let bot requests bypass the cache to count them.</source>
             </trans-unit>
+            <trans-unit id="widget.footer.cdnBypassDocs">
+                <source>How to set up the bypass</source>
+            </trans-unit>
             <trans-unit id="widget.footer.fetchedNotUsed">
                 <source>Fetched does not mean used: a fetch shows that a bot read the page, not that the content appears in an answer.</source>
             </trans-unit>

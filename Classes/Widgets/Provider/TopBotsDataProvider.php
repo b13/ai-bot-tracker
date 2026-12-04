@@ -35,8 +35,9 @@ class TopBotsDataProvider
         $currentBots = $this->getBotHits($currentStart, $currentEnd, $rootPageId);
         $previousBots = $this->getBotHits($previousStart, $previousEnd, $rootPageId);
 
-        // Sort by hits descending
-        arsort($currentBots);
+        // Sort by hits descending. arsort() would compare the row arrays
+        // and order them by name instead.
+        uasort($currentBots, static fn(array $a, array $b): int => $b['hits'] <=> $a['hits']);
 
         $result = [];
         $i = 0;

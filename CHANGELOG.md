@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Fastly, Akamai, or Varnish, the widgets mark the numbers as a lower bound,
   because pages answered from the cache are not counted. Set
   `ai_bot_tracker.cdn.bypassConfigured` once bot requests bypass the cache.
+  The notice links to the bypass examples in the README.
 - **German labels** for all widgets.
 
 ### Changed

@@ -211,33 +211,21 @@
                 <source>%s in total</source>
                 <target>%s insgesamt</target>
             </trans-unit>
-            <trans-unit id="pageModule.column.bot">
-                <source>Bot</source>
-                <target>Bot</target>
-            </trans-unit>
-            <trans-unit id="pageModule.column.type">
-                <source>Type</source>
-                <target>Typ</target>
-            </trans-unit>
-            <trans-unit id="pageModule.column.fetches">
-                <source>Fetches</source>
-                <target>Abrufe</target>
-            </trans-unit>
-            <trans-unit id="pageModule.column.last7Days">
-                <source>Last 7 days</source>
-                <target>Letzte 7 Tage</target>
-            </trans-unit>
-            <trans-unit id="pageModule.topBots.period">
-                <source>Most active bots of the last 7 days</source>
-                <target>Aktivste Bots der letzten 7 Tage</target>
-            </trans-unit>
-            <trans-unit id="pageModule.noFetchesInPeriod">
-                <source>No fetches in the last 7 days</source>
-                <target>Keine Abrufe in den letzten 7 Tagen</target>
-            </trans-unit>
             <trans-unit id="pageModule.dateFormat">
                 <source>EEE, MMM d</source>
                 <target>EEE, d. MMM</target>
+            </trans-unit>
+            <trans-unit id="pageModule.periodTotal">
+                <source>%s in the last 7 days</source>
+                <target>%s in den letzten 7 Tagen</target>
+            </trans-unit>
+            <trans-unit id="pageModule.chart">
+                <source>Fetches per day in the last 7 days</source>
+                <target>Abrufe pro Tag in den letzten 7 Tagen</target>
+            </trans-unit>
+            <trans-unit id="pageModule.topBots">
+                <source>Most active:</source>
+                <target>Am aktivsten:</target>
             </trans-unit>
         </body>
     </file>

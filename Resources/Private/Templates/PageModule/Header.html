@@ -3,62 +3,31 @@
 	data-namespace-typo3-fluid="true"
 >
 <f:variable name="ll" value="LLL:EXT:ai_bot_tracker/Resources/Private/Language/locallang.xlf:pageModule." />
+<f:variable name="dateFormat" value="{f:translate(key: '{ll}dateFormat')}" />
 
 <div class="ai-bot-tracker-stats pb-3" data-extension="ai_bot_tracker">
-	<div class="d-flex align-items-center gap-3 mb-2">
-		<strong><f:translate key="{ll}title" /></strong>
-		<span class="badge text-bg-info" data-ai-bot-tracker-total="{totalHits}"><f:translate key="{ll}total" arguments="{0: totalHits}" /></span>
-	</div>
+<div class="d-flex flex-wrap align-items-center gap-2">
+	<strong><f:translate key="{ll}title" /></strong>
+	<span class="badge text-bg-info" data-ai-bot-tracker-total="{totalHits}"><f:translate key="{ll}total" arguments="{0: totalHits}" /></span>
 
-	<div class="row">
-		<div class="col-md-6">
-			<table class="table table-sm table-striped mb-0">
-				<thead>
-					<tr>
-						<th><f:translate key="{ll}column.bot" /></th>
-						<th><f:translate key="{ll}column.type" /></th>
-						<th class="text-end"><f:translate key="{ll}column.fetches" /></th>
-					</tr>
-				</thead>
-				<tbody>
-					<f:for each="{topBots}" as="bot">
-						<tr>
-							<td>{bot.bot_name}</td>
-							<td><span class="badge text-bg-secondary text-white">{bot.bot_type}</span></td>
-							<td class="text-end">{bot.hits}</td>
-						</tr>
-					</f:for>
-					<f:if condition="!{topBots}">
-						<tr>
-							<td colspan="3" class="text-body-secondary"><f:translate key="{ll}noFetchesInPeriod" /></td>
-						</tr>
-					</f:if>
-				</tbody>
-			</table>
-			<p class="small text-body-secondary mt-1 mb-0"><f:translate key="{ll}topBots.period" /></p>
+	<span class="d-inline-flex align-items-center gap-2 ms-2">
+		<svg class="text-info" width="96" height="{barHeight}" viewBox="0 0 96 {barHeight}" role="img" aria-label="{f:translate(key: '{ll}chart')}">
+			<f:for each="{last7Days}" as="day">
+				<rect x="{day.x}" y="{day.y}" width="12" height="{day.height}" rx="1" fill="currentColor"><title><f:format.date pattern="{dateFormat}">{day.date}</f:format.date>: {day.hits}</title></rect>
+			</f:for>
+		</svg>
+		<span data-ai-bot-tracker-period="{periodHits}"><f:translate key="{ll}periodTotal" arguments="{0: periodHits}" /></span>
+	</span>
+
+</div>
+	<f:if condition="{topBots}">
+		<div class="text-body-secondary mt-1">
+			<f:translate key="{ll}topBots" />
+			<f:for each="{topBots}" as="bot" iteration="i">
+				<span class="text-body" title="{bot.bot_type}">{bot.bot_name}</span>&nbsp;{bot.hits}<f:if condition="!{i.isLast}"> · </f:if>
+			</f:for>
 		</div>
-
-		<f:if condition="{last7Days}">
-			<div class="col-md-6">
-				<table class="table table-sm mb-0">
-					<thead>
-						<tr>
-							<th><f:translate key="{ll}column.last7Days" /></th>
-							<th class="text-end"><f:translate key="{ll}column.fetches" /></th>
-						</tr>
-					</thead>
-					<tbody>
-						<f:for each="{last7Days}" as="day">
-							<tr>
-								<td><f:format.date pattern="{f:translate(key: '{ll}dateFormat')}">{day.date}</f:format.date></td>
-								<td class="text-end">{day.hits}</td>
-							</tr>
-						</f:for>
-					</tbody>
-				</table>
-			</div>
-		</f:if>
-	</div>
+	</f:if>
 </div>
 
 </html>

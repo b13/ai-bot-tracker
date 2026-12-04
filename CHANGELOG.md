@@ -52,6 +52,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Claude, Perplexity, Gemini, Mistral, Meta, Amazon, and others) is checked
   before `matomo/device-detector`, and plain browser user agents skip the
   detector entirely.
+- **Smaller Page module block.** The statistics above the page content take
+  two lines instead of two tables: the total, a small bar chart of the last
+  seven days with their sum, and the most active bots. Dates, daily numbers,
+  and bot types show on hover.
 
 ### Fixed
 

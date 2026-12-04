@@ -153,6 +153,33 @@
             <trans-unit id="widget.singlePage.noPageDescription">
                 <source>Please configure a page ID in the widget settings.</source>
             </trans-unit>
+            <trans-unit id="pageModule.title">
+                <source>AI bot fetches</source>
+            </trans-unit>
+            <trans-unit id="pageModule.total">
+                <source>%s in total</source>
+            </trans-unit>
+            <trans-unit id="pageModule.column.bot">
+                <source>Bot</source>
+            </trans-unit>
+            <trans-unit id="pageModule.column.type">
+                <source>Type</source>
+            </trans-unit>
+            <trans-unit id="pageModule.column.fetches">
+                <source>Fetches</source>
+            </trans-unit>
+            <trans-unit id="pageModule.column.last7Days">
+                <source>Last 7 days</source>
+            </trans-unit>
+            <trans-unit id="pageModule.topBots.period">
+                <source>Most active bots of the last 7 days</source>
+            </trans-unit>
+            <trans-unit id="pageModule.noFetchesInPeriod">
+                <source>No fetches in the last 7 days</source>
+            </trans-unit>
+            <trans-unit id="pageModule.dateFormat">
+                <source>EEE, MMM d</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

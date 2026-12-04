@@ -65,6 +65,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   time zone instead of the database's.
 - **Top AI Bots is ordered by hits.** The widget sorted the bots by name
   instead of by the number of fetches.
+- **Page module statistics fit together and are translated.** The bot list
+  covers the last seven days, like the table of days next to it, instead of
+  whatever the raw table still held. The days also count fetches the
+  aggregation has already moved to the hourly table. Labels and dates follow
+  the backend user's language.
 
 ## [1.0.0] — 2026-06-17
 

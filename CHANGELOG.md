@@ -16,7 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `format` and `cdn`. Existing rows are marked as Markdown.
 - **Decide which bots to count on HTML pages.** HTML counting is on by
   default for AI agents and unidentified automated clients. Search engines and
-  other bots are off. See "Site settings" in the README.
+  other bots are off. See "Site Settings" in
+  [Documentation/Configuration.md](Documentation/Configuration.md).
 
 ### Added
 
@@ -37,8 +38,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Fastly, Akamai, or Varnish, the widgets mark the numbers as a lower bound,
   because pages answered from the cache are not counted. Set
   `ai_bot_tracker.cdn.bypassConfigured` once bot requests bypass the cache.
-  The notice links to the bypass examples in the README.
+  The notice links to the bypass examples in the documentation.
 - **German labels** for all widgets.
+- **Documentation.** Five chapters in `Documentation/` replace the long
+  README, and `SECURITY.md` describes how to report a vulnerability.
 
 ### Changed
 

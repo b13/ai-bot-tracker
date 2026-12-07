@@ -1,5 +1,8 @@
 # AI Bot Tracker for TYPO3—See Which AI Agents Read Your Pages
 
+> 📖 **Full documentation with screenshots and changelog:**
+> [b13.com/typo3-extensions/ai-bot-tracker/documentation](https://b13.com/typo3-extensions/ai-bot-tracker/documentation?utm_source=readme&utm_medium=referral&utm_campaign=ai-bot-tracker)
+
 ChatGPT, Claude, Perplexity, and other AI agents fetch your pages to answer
 questions, build search indexes, and train models. Your analytics do not see
 them: they run no JavaScript and load no images, so a tracking pixel never
@@ -51,7 +54,8 @@ cache.
 
 ## Documentation
 
-Start at [Documentation/Index.md](Documentation/Index.md).
+Read it [on b13.com](https://b13.com/typo3-extensions/ai-bot-tracker/documentation?utm_source=readme&utm_medium=referral&utm_campaign=ai-bot-tracker) with screenshots and changelog,
+or start at [Documentation/Index.md](Documentation/Index.md) in this repository.
 
 | Chapter | What It Covers |
 |---|---|
@@ -84,9 +88,10 @@ GPL-2.0-or-later—see [LICENSE](LICENSE).
 ## Credits
 
 AI Bot Tracker was created by David Steeb and is maintained by
-[b13 GmbH](https://b13.com/?utm_source=ai_bot_tracker&utm_medium=readme), Stuttgart, Germany.
+[b13 GmbH](https://b13.com/?utm_source=readme&utm_medium=referral&utm_campaign=ai-bot-tracker), Stuttgart, Germany.
 
-[Find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=ai_bot_tracker&utm_medium=readme)
+[Read the AI Bot Tracker documentation on b13.com](https://b13.com/typo3-extensions/ai-bot-tracker/documentation?utm_source=readme&utm_medium=referral&utm_campaign=ai-bot-tracker) or
+[find more TYPO3 extensions we have developed](https://b13.com/typo3-extensions?utm_source=readme&utm_medium=referral&utm_campaign=ai-bot-tracker)
 that help us deliver value in client projects. As part of our work, we focus on
 testing and best practices to ensure long-term performance, reliability, and
 results in all our code.

@@ -60,6 +60,6 @@ jobs:
         run: |
           php ~/.composer/vendor/bin/tailor ter:update \
             --composer "$(jq -r .name composer.json)" \
-            --manual "$(jq -r .support.docs composer.json | sed 's/?.*//')?utm_source=${TYPO3_EXTENSION_KEY}&utm_medium=ter" \
+            --manual "$(jq -r .support.docs composer.json | sed 's/?.*//')?utm_source=ter&utm_medium=referral&utm_campaign=$(jq -r .name composer.json | cut -d/ -f2)" \
             --repository "$(jq -r .support.source composer.json)" \
             --issues "$(jq -r .support.issues composer.json)"

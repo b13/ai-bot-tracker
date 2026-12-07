@@ -67,7 +67,7 @@ class AggregatingAiBotStorage extends AiBotDatabaseStorage
                 $sql = "SELECT COALESCE(SUM(hits), 0) FROM $table WHERE page = ? AND $timestampField >= ? AND $timestampField <= ?";
             }
 
-            $totalHits += (int)$connection->executeQuery($sql, [$pageId, $startTs, $endTs])->fetchOne();
+            $totalHits += (int)$connection->executeQuery($sql, [$pageId, $startTs, $endTs], [ParameterType::INTEGER, ParameterType::INTEGER, ParameterType::INTEGER])->fetchOne();
         }
 
         return $totalHits;

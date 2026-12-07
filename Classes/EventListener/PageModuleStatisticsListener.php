@@ -170,7 +170,9 @@ final class PageModuleStatisticsListener
             . ' ORDER BY hits DESC'
             . ' LIMIT ' . $limit;
 
-        return $connection->executeQuery($sql, [...$pageIds, $this->periodStart($days)->getTimestamp()])->fetchAllAssociative();
+        $params = [...$pageIds, $this->periodStart($days)->getTimestamp()];
+
+        return $connection->executeQuery($sql, $params, $this->integerTypes($params))->fetchAllAssociative();
     }
 
     /**
@@ -189,6 +191,7 @@ final class PageModuleStatisticsListener
         $placeholders = implode(',', array_fill(0, count($pageIds), '?'));
         $start = $this->periodStart($days);
         $params = [...$pageIds, $start->getTimestamp()];
+        $types = $this->integerTypes($params);
 
         // Grouped by day in PHP: database date functions differ between
         // platforms and would use the database time zone, not PHP's.
@@ -196,12 +199,14 @@ final class PageModuleStatisticsListener
             ...$connection->executeQuery(
                 'SELECT timestamp AS time, 1 AS hits FROM ' . AiBotDatabaseStorage::TABLE_NAME
                 . ' WHERE page IN (' . $placeholders . ') AND timestamp >= ?',
-                $params
+                $params,
+                $types
             )->fetchAllAssociative(),
             ...$connection->executeQuery(
                 'SELECT hour AS time, hits FROM ' . AiBotDatabaseStorage::TABLE_HOURLY
                 . ' WHERE page IN (' . $placeholders . ') AND hour >= ?',
-                $params
+                $params,
+                $types
             )->fetchAllAssociative(),
         ];
 
@@ -237,6 +242,18 @@ final class PageModuleStatisticsListener
             $days[$index] += ['height' => $height, 'y' => $maxHeight - $height, 'x' => $index * 14];
         }
         return $days;
+    }
+
+    /**
+     * Every placeholder here is an integer column. Without types, Doctrine
+     * binds strings, which PostgreSQL rejects in integer comparisons.
+     *
+     * @param list<int> $params
+     * @return list<ParameterType>
+     */
+    private function integerTypes(array $params): array
+    {
+        return array_fill(0, count($params), ParameterType::INTEGER);
     }
 
     /**

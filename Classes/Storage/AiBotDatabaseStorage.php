@@ -90,6 +90,6 @@ class AiBotDatabaseStorage
             . ' WHERE page = ? AND timestamp >= ? AND timestamp <= ?';
         $params = [$pageId, $startTs, $endTs];
 
-        return (int)$connection->executeQuery($sql, $params)->fetchOne();
+        return (int)$connection->executeQuery($sql, $params, [ParameterType::INTEGER, ParameterType::INTEGER, ParameterType::INTEGER])->fetchOne();
     }
 }

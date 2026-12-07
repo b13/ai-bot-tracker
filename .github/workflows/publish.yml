@@ -29,7 +29,10 @@ jobs:
         run: |
           version="${GITHUB_REF_NAME}"
           git fetch --tags --force
-          comment=$(git tag -n10 -l "${version}" | sed "s/^[0-9.]*[ ]*//g")
+          comment=""
+          if [[ "$(git cat-file -t "refs/tags/${version}")" == "tag" ]]; then
+            comment=$(git for-each-ref --format='%(contents)' "refs/tags/${version}")
+          fi
           if [[ -z "${comment// }" ]]; then
             comment="Released version ${version} of ${TYPO3_EXTENSION_KEY}"
           fi

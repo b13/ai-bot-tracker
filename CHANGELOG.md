@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] — 2026-12-07
+
+### Changed
+
+- **Package links point to the documentation on b13.com.** The "Docs" link on
+  Packagist and the manual link in the TER open the documentation page of the
+  extension on b13.com, and the Packagist homepage is the extension page
+  instead of the b13 start page.
+
+### Documentation
+
+- **Dashboard screenshot without a dark corner.** The rounded corner of the
+  module frame in the dashboard screenshot is now transparent, so it no longer
+  shows as a dark spot on light backgrounds.
+
 ## [1.1.0] — 2026-12-07
 
 **Upgrade notes.** Check these points when you update to this release:
@@ -82,6 +97,7 @@ bot, bot type, page, language, and country, rolls the data up into hourly,
 daily, and monthly tables, and shows it in dashboard widgets for TYPO3 v13
 and v14.
 
-[Unreleased]: https://github.com/b13/ai-bot-tracker/compare/1.1.0...HEAD
+[Unreleased]: https://github.com/b13/ai-bot-tracker/compare/1.1.1...HEAD
+[1.1.1]: https://github.com/b13/ai-bot-tracker/compare/1.1.0...1.1.1
 [1.1.0]: https://github.com/b13/ai-bot-tracker/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/b13/ai-bot-tracker/releases/tag/1.0.0

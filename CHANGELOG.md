@@ -7,7 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.2] — 2026-12-08
+
 ### Changed
+
+- **Release notes in the TER.** The upload comment of a TER release is now
+  taken from the notes of the GitHub release. Before, a release created on
+  GitHub showed the message of the tagged commit.
+
+### Documentation
 
 - **Links to View Tracker and View Tracker Pro.** The README and the
   documentation link View Tracker and View Tracker Pro on b13.com.
@@ -102,7 +110,8 @@ bot, bot type, page, language, and country, rolls the data up into hourly,
 daily, and monthly tables, and shows it in dashboard widgets for TYPO3 v13
 and v14.
 
-[Unreleased]: https://github.com/b13/ai-bot-tracker/compare/1.1.1...HEAD
+[Unreleased]: https://github.com/b13/ai-bot-tracker/compare/1.1.2...HEAD
+[1.1.2]: https://github.com/b13/ai-bot-tracker/compare/1.1.1...1.1.2
 [1.1.1]: https://github.com/b13/ai-bot-tracker/compare/1.1.0...1.1.1
 [1.1.0]: https://github.com/b13/ai-bot-tracker/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/b13/ai-bot-tracker/releases/tag/1.0.0

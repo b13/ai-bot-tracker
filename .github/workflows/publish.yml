@@ -9,6 +9,8 @@ jobs:
   publish:
     name: Publish new version to TER
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
       TYPO3_EXTENSION_KEY: ai_bot_tracker
       TYPO3_API_TOKEN: ${{ secrets.TYPO3_API_TOKEN }}
@@ -26,10 +28,11 @@ jobs:
 
       - name: Get version and comment
         id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           version="${GITHUB_REF_NAME}"
-          git fetch --tags --force
-          comment=$(git tag -n10 -l "${version}" | sed "s/^[0-9.]*[ ]*//g")
+          comment=$(gh release view "${version}" --repo "${GITHUB_REPOSITORY}" --json body --jq .body 2>/dev/null | tr -d '\r' || true)
           if [[ -z "${comment// }" ]]; then
             comment="Released version ${version} of ${TYPO3_EXTENSION_KEY}"
           fi

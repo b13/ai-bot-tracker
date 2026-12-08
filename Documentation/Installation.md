@@ -4,7 +4,7 @@
 
 - PHP 8.2+
 - TYPO3 v13.4 or v14
-- `b13/view-tracker` ^1.0, installed automatically
+- [View Tracker](https://b13.com/typo3-extensions/view-tracker) (`b13/view-tracker` ^1.0), installed automatically
 - `matomo/device-detector` ^6.0 or ^7.0, installed automatically
 - MySQL or MariaDB for the aggregation command (see
   [The Aggregation Command](Configuration.md#the-aggregation-command))

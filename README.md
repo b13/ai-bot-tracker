@@ -85,6 +85,17 @@ See [SECURITY.md](SECURITY.md) for the reporting process and what to expect.
 
 GPL-2.0-or-later—see [LICENSE](LICENSE).
 
+## Related Extensions
+
+- **[View Tracker](https://b13.com/typo3-extensions/view-tracker?utm_source=readme&utm_medium=referral&utm_campaign=ai-bot-tracker)**—counts the
+  people who visit your pages; AI Bot Tracker builds on it
+- **[View Tracker Pro](https://b13.com/products/view-tracker-pro-for-typo3?utm_source=readme&utm_medium=referral&utm_campaign=ai-bot-tracker)**—dashboard
+  widgets, an analysis in the backend module, exports, and mail reports for
+  the views of people
+- **[View Tracker CDN Country](https://github.com/b13/view-tracker-cdn-country)**
+  and **[View Tracker GeoIP](https://github.com/b13/view-tracker-geoip)**—the
+  country of a fetch
+
 ## Credits
 
 AI Bot Tracker was created by David Steeb and is maintained by

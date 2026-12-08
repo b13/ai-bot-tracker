@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Links to View Tracker and View Tracker Pro.** The README and the
+  documentation link View Tracker and View Tracker Pro on b13.com.
+
 ## [1.1.1] — 2026-12-07
 
 ### Changed

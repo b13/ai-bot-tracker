@@ -106,7 +106,10 @@ No IP address and no full user agent are stored.
 **Country.** AI Bot Tracker dispatches the `EnrichTrackingDataEvent` of
 `b13/view-tracker`, so the country listeners of `b13/view-tracker-cdn-country`
 or `b13/view-tracker-geoip` fill in the country. View Tracker itself skips
-bots; AI Bot Tracker counts them on purpose.
+bots; AI Bot Tracker counts them on purpose. The visits of people are
+counted by [View Tracker](https://b13.com/typo3-extensions/view-tracker), and
+[View Tracker Pro](https://b13.com/products/view-tracker-pro-for-typo3) turns
+them into dashboards, an analysis, exports, and mail reports.
 
 Raw rows are rolled up into hourly, daily, and monthly tables by the
 [aggregation command](Configuration.md#the-aggregation-command).

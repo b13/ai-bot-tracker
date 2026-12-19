@@ -95,6 +95,8 @@ GPL-2.0-or-later—see [LICENSE](LICENSE).
 - **[View Tracker CDN Country](https://github.com/b13/view-tracker-cdn-country)**
   and **[View Tracker GeoIP](https://github.com/b13/view-tracker-geoip)**—the
   country of a fetch
+- **[Redirect Tracker](https://b13.com/typo3-extensions/redirect-tracker?utm_source=readme&utm_medium=referral&utm_campaign=ai-bot-tracker)**—counts the
+  hits on redirects and QR codes by people
 
 ## Credits
 

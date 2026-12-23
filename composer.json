@@ -55,7 +55,7 @@
 		}
 	},
 	"require-dev": {
-		"b13/ai-bots-love-markdown": "^0.6",
+		"b13/ai-bots-love-markdown": "^0.6 || ^1.0",
 		"typo3/testing-framework": "^9.1",
 		"phpunit/phpunit": "^11.3"
 	},

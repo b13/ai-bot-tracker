@@ -20,7 +20,7 @@ $EM_CONF[$_EXTKEY] = [
         ],
         'conflicts' => [],
         'suggests' => [
-            'ai_bots_love_markdown' => '0.6.0-0.99.99',
+            'ai_bots_love_markdown' => '0.6.0-1.99.99',
         ],
     ],
 ];
